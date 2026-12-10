@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VectorVerse | ท่องจักรวาลเวกเตอร์</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Prompt', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] } } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 72px; }
+  body { background: #050816; }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .55;
+    background-image:
+      radial-gradient(1px 1px at 25px 35px, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 120px 80px, #cbd5e1 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 200px 160px, #a5f3fc 50%, transparent 51%),
+      radial-gradient(1px 1px at 60px 210px, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 280px 260px, #e9d5ff 50%, transparent 51%),
+      radial-gradient(1px 1px at 170px 290px, #fff 50%, transparent 51%);
+    background-size: 300px 300px; animation: tw 5s ease-in-out infinite alternate; }
+  .nebula { position: fixed; inset: 0; pointer-events: none; z-index: -2;
+    background: radial-gradient(ellipse at 15% 10%, rgba(56,189,248,.13), transparent 45%),
+                radial-gradient(ellipse at 85% 35%, rgba(217,70,239,.11), transparent 45%),
+                radial-gradient(ellipse at 50% 100%, rgba(99,102,241,.13), transparent 50%); }
+  @keyframes tw { from { opacity: .35 } to { opacity: .7 } }
+  .glass { background: rgba(13,19,43,.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(56,189,248,.15); }
+  .gradient-text { background: linear-gradient(90deg, #22d3ee, #a78bfa, #e879f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-link { padding: .5rem 1rem; border-radius: .75rem; color: #94a3b8; transition: .2s; }
+  .nav-link:hover, .nav-link.active { color: #22d3ee; background: rgba(34,211,238,.08); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.4rem; border-radius: 1rem; font-weight: 600; transition: .2s; }
+  .btn-sm { padding: .5rem .9rem; font-size: .875rem; border-radius: .8rem; }
+  .btn-primary { background: linear-gradient(135deg, #22d3ee, #6366f1); color: #020617; box-shadow: 0 0 24px rgba(34,211,238,.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(34,211,238,.55); }
+  .btn-pink { background: linear-gradient(135deg, #e879f9, #8b5cf6); color: #fff; box-shadow: 0 0 24px rgba(232,121,249,.3); }
+  .btn-pink:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(232,121,249,.5); }
+  .btn-ghost { border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.6); color: #e2e8f0; }
+  .btn-ghost:hover { border-color: #22d3ee; color: #22d3ee; }
+  .tab-btn { flex-shrink: 0; padding: .6rem 1rem; border-radius: 1rem; border: 1px solid rgba(148,163,184,.15); background: rgba(15,23,42,.6); color: #94a3b8; font-size: .9rem; transition: .2s; white-space: nowrap; }
+  .tab-btn span { font-family: 'JetBrains Mono', monospace; color: #22d3ee; margin-right: .35rem; font-size: .75rem; }
+  .tab-btn:hover { color: #e2e8f0; }
+  .tab-btn.active { background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(232,121,249,.18)); color: #fff; border-color: rgba(34,211,238,.5); box-shadow: 0 0 20px rgba(34,211,238,.15); }
+  .seg { display: flex; padding: 4px; border-radius: 1rem; background: rgba(2,6,23,.6); border: 1px solid rgba(148,163,184,.15); }
+  .seg-btn { flex: 1; padding: .55rem .8rem; border-radius: .75rem; font-size: .9rem; color: #94a3b8; transition: .2s; }
+  .seg-btn.active { background: linear-gradient(135deg, rgba(34,211,238,.25), rgba(99,102,241,.25)); color: #fff; box-shadow: inset 0 0 0 1px rgba(34,211,238,.45); }
+  .formula { font-family: 'JetBrains Mono', monospace; background: rgba(2,6,23,.65); border: 1px solid rgba(34,211,238,.18); border-left: 4px solid #22d3ee; border-radius: .9rem; padding: .9rem 1.1rem; line-height: 2.3; overflow-x: auto; color: #e2e8f0; }
+  .formula.pink { border-left-color: #e879f9; } .formula.amber { border-left-color: #fbbf24; } .formula.green { border-left-color: #4ade80; }
+  .vec { position: relative; display: inline-block; font-weight: 700; font-style: italic; }
+  .vec::before { content: '→'; position: absolute; left: 50%; top: -.95em; transform: translateX(-50%); font-size: .72em; font-style: normal; line-height: 1; }
+  .chip { display: inline-block; padding: .2rem .75rem; border-radius: 999px; font-size: .8rem; margin: .2rem .15rem; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.6); }
+  .card { background: rgba(2,6,23,.5); border: 1px solid rgba(148,163,184,.14); border-radius: 1.25rem; padding: 1.25rem; }
+  .num { width: 100%; background: rgba(2,6,23,.8); border: 1px solid #334155; border-radius: .75rem; padding: .55rem .75rem; font-family: 'JetBrains Mono', monospace; color: #e2e8f0; outline: none; transition: .2s; }
+  .num:focus { border-color: #22d3ee; box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 9999px; background: linear-gradient(90deg, rgba(34,211,238,.25), rgba(232,121,249,.25)); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c, #22d3ee); box-shadow: 0 0 12px var(--c, #22d3ee); cursor: pointer; border: 2px solid #0f172a; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--c, #22d3ee); border: 2px solid #0f172a; cursor: pointer; }
+  .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+  .stat { background: rgba(2,6,23,.55); border: 1px solid rgba(148,163,184,.14); border-radius: 1rem; padding: .8rem 1rem; }
+  .stat .lbl { font-size: .75rem; color: #94a3b8; } .stat .val { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .shake { animation: shake .45s; }
+  @keyframes shake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-8px) } 40% { transform: translateX(7px) } 60% { transform: translateX(-5px) } 80% { transform: translateX(3px) } }
+  .float { animation: float 4s ease-in-out infinite; } @keyframes float { 50% { transform: translateY(-8px) } }
+  #ebookWrap:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto !important; border-radius: 0; max-width: none !important; }
+  #ebookWrap:-webkit-full-screen { width: 100vw; height: 100vh; border-radius: 0; }
+  .pseudo-fs { position: fixed !important; inset: 0; z-index: 100; width: 100vw !important; height: 100vh !important; max-width: none !important; aspect-ratio: auto !important; border-radius: 0 !important; }
+  .is-a4 #ebookPlaceholder { flex-direction: column; } .is-a4 .book { height: 52% !important; }
+  .book::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7%; background: linear-gradient(90deg, rgba(0,0,0,.35), transparent); }
+  table.cmp th, table.cmp td { padding: .7rem .9rem; border-bottom: 1px solid rgba(148,163,184,.12); text-align: left; vertical-align: top; }
+  table.cmp th { color: #22d3ee; font-weight: 600; background: rgba(34,211,238,.06); }
+  pre code { font-family: 'JetBrains Mono', monospace; font-size: .8rem; }
+</style>
+</head>
+<body class="text-slate-200 font-sans antialiased overflow-x-hidden">
+<div class="nebula"></div><div class="stars"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="sticky top-0 z-50 bg-[#050816]/80 backdrop-blur-xl border-b border-cyan-400/10">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 font-bold text-lg">
+      <span class="w-9 h-9 grid place-items-center rounded-xl bg-gradient-to-br from-cyan-400 to-fuchsia-500 text-slate-900 text-xl">➶</span>
+      <span>Vector<span class="text-cyan-400">Verse</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="#home" class="nav-link active">หน้าแรก</a>
+      <a href="#lesson" class="nav-link">บทเรียน</a>
+      <a href="#game" class="nav-link">มินิเกม</a>
+      <a href="#ebook" class="nav-link">E-book</a>
+    </div>
+    <button id="menuBtn" class="md:hidden w-10 h-10 grid place-items-center rounded-xl border border-cyan-400/25 text-cyan-300 text-xl" aria-label="เปิดเมนู">☰</button>
+  </nav>
+  <div id="mobileMenu" class="md:hidden hidden grid gap-1 px-4 pb-4 border-t border-cyan-400/10 pt-2">
+    <a href="#home" class="nav-link">🏠 หน้าแรก</a>
+    <a href="#lesson" class="nav-link">📘 บทเรียน</a>
+    <a href="#game" class="nav-link">🚀 มินิเกม</a>
+    <a href="#ebook" class="nav-link">📚 E-book</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 pb-16 grid lg:grid-cols-2 gap-10 items-center">
+  <div>
+    <span class="chip border-cyan-400/40 text-cyan-300">🚀 คณิตศาสตร์ & ฟิสิกส์ ระดับมัธยมปลาย</span>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-5">ท่องจักรวาล<br><span class="gradient-text">เวกเตอร์</span> 🌌</h1>
+    <p class="mt-5 text-slate-300 text-lg leading-relaxed max-w-xl">
+      <b class="text-white">เวกเตอร์ (Vector)</b> คือปริมาณที่มีทั้ง <span class="text-cyan-300 font-semibold">“ขนาด”</span> และ <span class="text-fuchsia-300 font-semibold">“ทิศทาง”</span>
+      เขียนแทนด้วยลูกศร ใช้บอกการเคลื่อนที่ของจรวด แรงที่กระทำต่อวัตถุ ทิศทางลม ไปจนถึงการเคลื่อนไหวของตัวละครในเกม
+      มาเรียนรู้ผ่านภาพเคลื่อนไหว เครื่องมือจำลอง และมินิเกมกันเลย!
+    </p>
+    <div class="flex flex-wrap gap-3 mt-8">
+      <a href="#lesson" class="btn btn-primary">📘 เริ่มเรียน</a>
+      <a href="#game" class="btn btn-pink">🎮 เล่นมินิเกม</a>
+      <a href="#ebook" class="btn btn-ghost">📚 อ่าน E-book</a>
+    </div>
+    <div class="mt-10 grid grid-cols-3 gap-3 max-w-md text-center">
+      <div class="glass rounded-2xl p-3"><div class="text-2xl font-bold text-cyan-300">6</div><div class="text-xs text-slate-400">หัวข้อบทเรียน</div></div>
+      <div class="glass rounded-2xl p-3"><div class="text-2xl font-bold text-fuchsia-300">3</div><div class="text-xs text-slate-400">ตัวจำลองแบบโต้ตอบ</div></div>
+      <div class="glass rounded-2xl p-3"><div class="text-2xl font-bold text-amber-300">∞</div><div class="text-xs text-slate-400">ด่านในเกม</div></div>
+    </div>
+  </div>
+  <div class="glass rounded-3xl p-3 sm:p-4 float">
+    <canvas id="heroCanvas" class="w-full h-[300px] sm:h-[400px] rounded-2xl block"></canvas>
+    <p class="text-center text-sm text-slate-400 mt-3">เวกเตอร์ <b class="text-amber-300">A</b> หมุนรอบจุดกำเนิด — สังเกตองค์ประกอบแกน <b class="text-cyan-300">x</b> และแกน <b class="text-fuchsia-300">y</b></p>
+  </div>
+</section>
+
+<!-- ===================== LESSON ===================== -->
+<section id="lesson" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <span class="chip text-fuchsia-300 border-fuchsia-400/40">📘 บทเรียน</span>
+    <h2 class="text-3xl sm:text-4xl font-bold mt-3">เรียนรู้เวกเตอร์ <span class="gradient-text">ทีละขั้น</span></h2>
+    <p class="text-slate-400 mt-3">เลือกหัวข้อด้านล่าง อ่านคำอธิบาย ดูสูตร และทดลองกับตัวจำลองแบบโต้ตอบ</p>
+  </div>
+
+  <div id="tabBar" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+    <button class="tab-btn active" data-tab="0"><span>01</span>สเกลาร์ vs เวกเตอร์</button>
+    <button class="tab-btn" data-tab="1"><span>02</span>ขนาด ทิศทาง & เวกเตอร์หนึ่งหน่วย</button>
+    <button class="tab-btn" data-tab="2"><span>03</span>การบวกและลบเวกเตอร์</button>
+    <button class="tab-btn" data-tab="3"><span>04</span>การคูณด้วยสเกลาร์</button>
+    <button class="tab-btn" data-tab="4"><span>05</span>ผลคูณเชิงสเกลาร์</button>
+    <button class="tab-btn" data-tab="5"><span>06</span>การประยุกต์ใช้จริง</button>
+  </div>
+
+  <div class="glass rounded-3xl p-5 sm:p-8 mt-4">
+    <!-- ---------- TOPIC 1 ---------- -->
+    <div class="tab-panel" data-panel="0">
+      <h3 class="text-2xl font-bold">1. สเกลาร์ <span class="text-slate-500">vs</span> <span class="gradient-text">เวกเตอร์</span></h3>
+      <p class="text-slate-300 mt-3 leading-relaxed">ในคณิตศาสตร์และฟิสิกส์ เราแบ่ง “ปริมาณ” ออกเป็น 2 ประเภท โดยพิจารณาว่าปริมาณนั้นจำเป็นต้องบอก <b class="text-white">ทิศทาง</b> ด้วยหรือไม่</p>
+      <div class="grid md:grid-cols-2 gap-4 mt-6">
+        <div class="card border-cyan-400/30">
+          <h4 class="text-lg font-semibold text-cyan-300">🔢 ปริมาณสเกลาร์ (Scalar)</h4>
+          <p class="text-slate-300 mt-2">มีเพียง <b>ขนาด</b> (ตัวเลข + หน่วย) เท่านั้น บวก ลบ คูณ หาร ได้ตามหลักเลขคณิตทั่วไป</p>
+          <div class="mt-3"><span class="chip">มวล 50 kg</span><span class="chip">เวลา 10 s</span><span class="chip">อุณหภูมิ 30°C</span><span class="chip">ระยะทาง 7 m</span><span class="chip">อัตราเร็ว 60 km/h</span><span class="chip">พลังงาน 200 J</span></div>
+        </div>
+        <div class="card border-fuchsia-400/30">
+          <h4 class="text-lg font-semibold text-fuchsia-300">➡️ ปริมาณเวกเตอร์ (Vector)</h4>
+          <p class="text-slate-300 mt-2">มีทั้ง <b>ขนาด</b> และ <b>ทิศทาง</b> เขียนแทนด้วยลูกศร — ความยาวลูกศรคือขนาด หัวลูกศรคือทิศทาง ใช้สัญลักษณ์ <span class="vec">A</span> หรือตัวหนา <b>A</b></p>
+          <div class="mt-3"><span class="chip">การกระจัด 5 m ทิศเหนือ</span><span class="chip">ความเร็ว 20 m/s ทิศตะวันออก</span><span class="chip">แรง 10 N ลงล่าง</span><span class="chip">ความเร่ง 9.8 m/s² ลงล่าง</span><span class="chip">โมเมนตัม</span></div>
+        </div>
+      </div>
+      <div class="overflow-x-auto mt-6 rounded-2xl border border-slate-700/60">
+        <table class="cmp w-full text-sm min-w-[560px]">
+          <thead><tr><th>หัวข้อเปรียบเทียบ</th><th>สเกลาร์</th><th>เวกเตอร์</th></tr></thead>
+          <tbody>
+            <tr><td class="text-slate-400">องค์ประกอบ</td><td>ขนาดอย่างเดียว</td><td>ขนาด + ทิศทาง</td></tr>
+            <tr><td class="text-slate-400">การเขียนแทน</td><td>ตัวเลข เช่น m = 5 kg</td><td>ลูกศร หรือ <span class="vec">A</span> = (x, y)</td></tr>
+            <tr><td class="text-slate-400">การบวก 3 + 4</td><td>ได้ 7 เสมอ</td><td>ได้ตั้งแต่ 1 ถึง 7 ขึ้นอยู่กับทิศทาง</td></tr>
+            <tr><td class="text-slate-400">คู่ตัวอย่าง</td><td>ระยะทาง, อัตราเร็ว</td><td>การกระจัด, ความเร็ว</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-4 mt-6">
+        <div class="card">
+          <h4 class="font-semibold text-amber-300">🚶 ตัวอย่างที่ 1: ระยะทาง vs การกระจัด</h4>
+          <p class="text-slate-300 text-sm mt-2">เดินไปทางทิศตะวันออก 4 m แล้วเลี้ยวขึ้นทิศเหนืออีก 3 m</p>
+          <svg viewBox="0 0 260 175" class="w-full max-w-sm mx-auto mt-3">
+            <defs>
+              <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+              <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker>
+              <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+            </defs>
+            <line x1="30" y1="140" x2="190" y2="140" stroke="#22d3ee" stroke-width="3" marker-end="url(#m1)"/>
+            <line x1="190" y1="140" x2="190" y2="22" stroke="#e879f9" stroke-width="3" marker-end="url(#m2)"/>
+            <line x1="30" y1="140" x2="188" y2="23" stroke="#fbbf24" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#m3)"/>
+            <circle cx="30" cy="140" r="5" fill="#fbbf24"/>
+            <text x="22" y="162" fill="#cbd5e1" font-size="11">เริ่ม</text>
+            <text x="110" y="160" fill="#22d3ee" font-size="12" text-anchor="middle">ตะวันออก 4 m</text>
+            <text x="198" y="85" fill="#e879f9" font-size="12">เหนือ 3 m</text>
+            <text x="95" y="72" fill="#fbbf24" font-size="12" font-weight="600" transform="rotate(-36.87 95 72)">การกระจัด 5 m</text>
+          </svg>
+          <div class="formula amber text-sm mt-3">ระยะทาง = 4 + 3 = <b>7 m</b> (สเกลาร์)<br>การกระจัด = √(4² + 3²) = <b>5 m</b> ทำมุม 36.87° เหนือทิศตะวันออก</div>
+        </div>
+        <div class="card">
+          <h4 class="font-semibold text-amber-300">🏃 ตัวอย่างที่ 2: อัตราเร็ว vs ความเร็ว</h4>
+          <p class="text-slate-300 text-sm mt-2">นักวิ่งวิ่งรอบลู่ยาว 400 m ครบ 1 รอบ (กลับมาจุดเดิม) ใช้เวลา 80 s</p>
+          <div class="grid place-items-center py-6">
+            <div class="relative w-40 h-24 rounded-full border-4 border-cyan-400/70 shadow-[0_0_30px_rgba(34,211,238,.25)]">
+              <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 text-xl">🏃</span>
+              <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs text-slate-400">400 m</span>
+            </div>
+          </div>
+          <div class="formula amber text-sm">อัตราเร็วเฉลี่ย = ระยะทาง ÷ เวลา = 400 ÷ 80 = <b>5 m/s</b><br>ความเร็วเฉลี่ย = การกระจัด ÷ เวลา = 0 ÷ 80 = <b>0 m/s</b></div>
+          <p class="text-sm text-slate-400 mt-3">💡 ความเร็วเฉลี่ยเป็นศูนย์ เพราะจุดเริ่มต้นและจุดสุดท้ายเป็นจุดเดียวกัน (การกระจัด = 0)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TOPIC 2 ---------- -->
+    <div class="tab-panel hidden" data-panel="1">
+      <h3 class="text-2xl font-bold">2. ขนาด ทิศทาง และ<span class="gradient-text">เวกเตอร์หนึ่งหน่วย</span></h3>
+      <div class="grid lg:grid-cols-2 gap-6 mt-5">
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold text-cyan-300">📐 รูปแบบองค์ประกอบ (Component Form)</h4>
+            <p class="text-slate-300 text-sm mt-1">เวกเตอร์ในระนาบ 2 มิติเขียนได้ด้วยองค์ประกอบแกน x และแกน y โดย î = (1, 0) ชี้ไปทางแกน +x และ ĵ = (0, 1) ชี้ไปทางแกน +y</p>
+            <div class="formula mt-2"><span class="vec">A</span> = (x, y) = xî + yĵ</div>
+          </div>
+          <div>
+            <h4 class="font-semibold text-fuchsia-300">📏 ขนาด (Magnitude)</h4>
+            <p class="text-slate-300 text-sm mt-1">ใช้ทฤษฎีบทพีทาโกรัส เพราะ x และ y เป็นด้านประกอบมุมฉากของสามเหลี่ยม</p>
+            <div class="formula pink mt-2">|<span class="vec">A</span>| = √(x² + y²)</div>
+          </div>
+          <div>
+            <h4 class="font-semibold text-amber-300">🧭 ทิศทาง (Direction)</h4>
+            <p class="text-slate-300 text-sm mt-1">วัดมุม θ ทวนเข็มนาฬิกาจากแกน +x</p>
+            <div class="formula amber mt-2">θ = arctan(y / x)<br>x = |<span class="vec">A</span>|cos θ , &nbsp;y = |<span class="vec">A</span>|sin θ</div>
+            <p class="text-xs text-amber-200/80 mt-2">⚠️ ระวังจตุภาค: ถ้า x &lt; 0 (จตุภาคที่ 2, 3) ให้บวก 180° และถ้า x &gt; 0, y &lt; 0 (จตุภาคที่ 4) ให้บวก 360°</p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-emerald-300">🎯 เวกเตอร์หนึ่งหน่วย (Unit Vector)</h4>
+            <p class="text-slate-300 text-sm mt-1">เวกเตอร์ที่มีขนาดเท่ากับ 1 และชี้ทิศเดียวกับ <span class="vec">A</span> ใช้บอก “ทิศทางล้วน ๆ”</p>
+            <div class="formula green mt-2">Â = <span class="vec">A</span> / |<span class="vec">A</span>| = (x/|<span class="vec">A</span>|, y/|<span class="vec">A</span>|)</div>
+          </div>
+          <div class="card text-sm">
+            <b class="text-white">ตัวอย่าง:</b> <span class="vec">A</span> = (3, 4)<br>
+            |<span class="vec">A</span>| = √(9 + 16) = 5 &nbsp;•&nbsp; θ = arctan(4/3) ≈ 53.13° &nbsp;•&nbsp; Â = (0.6, 0.8)
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="font-semibold">🧮 เครื่องคำนวณเวกเตอร์</h4>
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <label class="text-sm text-cyan-300">ค่า x<input id="uvx" type="number" step="0.5" min="-10" max="10" value="3" class="num mt-1"></label>
+            <label class="text-sm text-fuchsia-300">ค่า y<input id="uvy" type="number" step="0.5" min="-10" max="10" value="4" class="num mt-1"></label>
+          </div>
+          <canvas id="uvCanvas" class="w-full h-[280px] rounded-2xl mt-4 block"></canvas>
+          <div class="space-y-2 mt-4 text-sm font-mono">
+            <div class="stat"><span class="lbl">รูปองค์ประกอบ</span><div id="uvIJ" class="val text-slate-100"></div></div>
+            <div class="stat"><span class="lbl">ขนาด</span><div id="uvMag" class="val text-fuchsia-200 break-words"></div></div>
+            <div class="stat"><span class="lbl">ทิศทาง</span><div id="uvAng" class="val text-amber-200 break-words"></div></div>
+            <div class="stat"><span class="lbl">เวกเตอร์หนึ่งหน่วย (เส้นสีเขียว บนวงกลมหนึ่งหน่วย)</span><div id="uvUnit" class="val text-emerald-200 break-words"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TOPIC 3 ---------- -->
+    <div class="tab-panel hidden" data-panel="2">
+      <h3 class="text-2xl font-bold">3. การบวกและ<span class="gradient-text">ลบเวกเตอร์</span></h3>
+      <p class="text-slate-300 mt-3">การรวมเวกเตอร์ต้องคำนึงถึงทิศทางเสมอ ผลลัพธ์เรียกว่า <b class="text-amber-300">เวกเตอร์ลัพธ์ (Resultant, <span class="vec">R</span>)</b> ทำได้ 3 วิธี</p>
+      <div class="grid md:grid-cols-3 gap-4 mt-5">
+        <div class="card"><div class="text-3xl">🔗</div><h4 class="font-semibold text-cyan-300 mt-2">วิธีหัวต่อหาง (Head-to-Tail)</h4><p class="text-sm text-slate-300 mt-2">นำ “หาง” ของ <span class="vec">B</span> มาต่อที่ “หัว” ของ <span class="vec">A</span> แล้วลากเวกเตอร์ลัพธ์จากหางของ <span class="vec">A</span> ไปยังหัวของ <span class="vec">B</span></p></div>
+        <div class="card"><div class="text-3xl">▱</div><h4 class="font-semibold text-fuchsia-300 mt-2">กฎสี่เหลี่ยมด้านขนาน</h4><p class="text-sm text-slate-300 mt-2">วาง <span class="vec">A</span> และ <span class="vec">B</span> ให้หางอยู่จุดเดียวกัน สร้างสี่เหลี่ยมด้านขนาน เส้นทแยงมุมที่ลากจากจุดเริ่มคือ <span class="vec">R</span></p></div>
+        <div class="card"><div class="text-3xl">🧮</div><h4 class="font-semibold text-amber-300 mt-2">วิธีองค์ประกอบ (แม่นยำที่สุด)</h4><p class="text-sm text-slate-300 mt-2">บวก/ลบองค์ประกอบ x กับ x และ y กับ y แยกกัน ใช้ได้กับเวกเตอร์กี่ตัวก็ได้</p></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 mt-5">
+        <div class="formula"><span class="vec">A</span> + <span class="vec">B</span> = (Aₓ + Bₓ, A<sub>y</sub> + B<sub>y</sub>)</div>
+        <div class="formula pink"><span class="vec">A</span> − <span class="vec">B</span> = <span class="vec">A</span> + (−<span class="vec">B</span>) = (Aₓ − Bₓ, A<sub>y</sub> − B<sub>y</sub>)</div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 mt-5">
+        <div class="card text-sm leading-relaxed">
+          <b class="text-white">📝 ตัวอย่าง:</b> <span class="vec">A</span> = (3, 1), <span class="vec">B</span> = (1, 4)<br>
+          <span class="vec">A</span> + <span class="vec">B</span> = (3 + 1, 1 + 4) = <b class="text-amber-300">(4, 5)</b> → |<span class="vec">R</span>| = √41 ≈ 6.40<br>
+          <span class="vec">A</span> − <span class="vec">B</span> = (3 − 1, 1 − 4) = <b class="text-amber-300">(2, −3)</b> → |<span class="vec">R</span>| = √13 ≈ 3.61
+        </div>
+        <div class="card text-sm leading-relaxed">
+          <b class="text-white">📌 สมบัติสำคัญ</b><br>
+          • <span class="vec">A</span> + <span class="vec">B</span> = <span class="vec">B</span> + <span class="vec">A</span> (สลับที่ได้)<br>
+          • (<span class="vec">A</span> + <span class="vec">B</span>) + <span class="vec">C</span> = <span class="vec">A</span> + (<span class="vec">B</span> + <span class="vec">C</span>) (เปลี่ยนกลุ่มได้)<br>
+          • <span class="vec">A</span> − <span class="vec">B</span> ≠ <span class="vec">B</span> − <span class="vec">A</span> (ทิศตรงข้ามกัน)<br>
+          • <span class="vec">A</span> + (−<span class="vec">A</span>) = <span class="vec">0</span> (เวกเตอร์ศูนย์)
+        </div>
+      </div>
+      <div class="mt-5 rounded-2xl border border-cyan-400/30 bg-cyan-500/5 p-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <p class="text-sm text-cyan-100">🌊 ชีวิตจริง: เรือแล่นข้ามแม่น้ำด้วยความเร็ว (0, 4) m/s ขณะกระแสน้ำไหล (3, 0) m/s ความเร็วจริงของเรือคือ (3, 4) m/s ขนาด 5 m/s</p>
+        <a href="#visualizer" class="btn btn-primary btn-sm shrink-0">🛰️ ลองใน Visualizer</a>
+      </div>
+    </div>
+
+    <!-- ---------- TOPIC 4 ---------- -->
+    <div class="tab-panel hidden" data-panel="3">
+      <h3 class="text-2xl font-bold">4. การคูณเวกเตอร์ด้วย<span class="gradient-text">สเกลาร์</span></h3>
+      <div class="grid lg:grid-cols-2 gap-6 mt-5">
+        <div class="space-y-4">
+          <p class="text-slate-300">เมื่อนำจำนวนจริง k (สเกลาร์) คูณกับเวกเตอร์ จะ <b class="text-white">ยืดหรือหด</b> ความยาว และถ้า k เป็นลบจะ <b class="text-white">กลับทิศ</b></p>
+          <div class="formula">k<span class="vec">A</span> = (kAₓ, kA<sub>y</sub>)<br>|k<span class="vec">A</span>| = |k| · |<span class="vec">A</span>|</div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-700/60">
+            <table class="cmp w-full text-sm">
+              <thead><tr><th>ค่า k</th><th>ความยาว</th><th>ทิศทาง</th></tr></thead>
+              <tbody>
+                <tr><td>k &gt; 1</td><td>ยาวขึ้น</td><td>ทิศเดิม</td></tr>
+                <tr><td>0 &lt; k &lt; 1</td><td>สั้นลง</td><td>ทิศเดิม</td></tr>
+                <tr><td>k = 0</td><td colspan="2">ได้เวกเตอร์ศูนย์ (ไม่มีทิศทาง)</td></tr>
+                <tr><td>−1 &lt; k &lt; 0</td><td>สั้นลง</td><td>กลับทิศ</td></tr>
+                <tr><td>k = −1</td><td>เท่าเดิม</td><td>กลับทิศ (เวกเตอร์ตรงข้าม)</td></tr>
+                <tr><td>k &lt; −1</td><td>ยาวขึ้น</td><td>กลับทิศ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card text-sm leading-relaxed"><b class="text-white">📝 ตัวอย่าง:</b> <span class="vec">A</span> = (2, 1)<br>3<span class="vec">A</span> = (6, 3) &nbsp;•&nbsp; 0.5<span class="vec">A</span> = (1, 0.5) &nbsp;•&nbsp; −2<span class="vec">A</span> = (−4, −2)<br><span class="text-slate-400">💡 เวกเตอร์ 2 ตัวขนานกันก็ต่อเมื่อ <span class="vec">B</span> = k<span class="vec">A</span> และในฟิสิกส์ <span class="vec">F</span> = m<span class="vec">a</span> ก็คือการคูณเวกเตอร์ความเร่งด้วยมวล (สเกลาร์)</span></div>
+        </div>
+        <div class="card">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold">🎚️ ทดลองปรับค่า k (โดย <span class="vec text-cyan-300">A</span> = (2, 1))</h4>
+            <span class="font-mono text-amber-300 text-lg">k = <span id="kVal">2</span></span>
+          </div>
+          <input id="kSlider" type="range" min="-3" max="3" step="0.1" value="2" class="mt-4" style="--c:#fbbf24">
+          <canvas id="smCanvas" class="w-full h-[280px] rounded-2xl mt-4 block"></canvas>
+          <div id="kInfo" class="formula amber text-sm mt-4"></div>
+          <p id="kDesc" class="mt-3 text-sm font-semibold"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- TOPIC 5 ---------- -->
+    <div class="tab-panel hidden" data-panel="4">
+      <h3 class="text-2xl font-bold">5. ผลคูณเชิงสเกลาร์ <span class="gradient-text">(Dot Product)</span></h3>
+      <p class="text-slate-300 mt-3">ผลคูณเชิงสเกลาร์ของเวกเตอร์ 2 ตัวให้ผลลัพธ์เป็น <b class="text-white">ตัวเลข (สเกลาร์)</b> ไม่ใช่เวกเตอร์ ใช้หามุมระหว่างเวกเตอร์และตรวจสอบการตั้งฉาก</p>
+      <div class="grid md:grid-cols-2 gap-4 mt-5">
+        <div class="formula"><span class="vec">A</span>·<span class="vec">B</span> = AₓBₓ + A<sub>y</sub>B<sub>y</sub><br><span class="vec">A</span>·<span class="vec">B</span> = |<span class="vec">A</span>||<span class="vec">B</span>| cos θ</div>
+        <div class="formula pink">มุมระหว่างเวกเตอร์:<br>cos θ = (<span class="vec">A</span>·<span class="vec">B</span>) / (|<span class="vec">A</span>||<span class="vec">B</span>|)</div>
+      </div>
+      <div class="overflow-x-auto mt-5 rounded-2xl border border-slate-700/60">
+        <table class="cmp w-full text-sm min-w-[480px]">
+          <thead><tr><th>ค่า A·B</th><th>มุม θ</th><th>ความหมาย</th></tr></thead>
+          <tbody>
+            <tr><td class="text-emerald-300">A·B &gt; 0</td><td>0° ≤ θ &lt; 90°</td><td>มุมแหลม — ชี้ไปทางเดียวกันโดยประมาณ</td></tr>
+            <tr><td class="text-amber-300">A·B = 0</td><td>θ = 90°</td><td><b>ตั้งฉากกัน ⊥</b></td></tr>
+            <tr><td class="text-rose-300">A·B &lt; 0</td><td>90° &lt; θ ≤ 180°</td><td>มุมป้าน — ชี้ไปทางตรงข้ามโดยประมาณ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4 mt-5 text-sm leading-relaxed">
+        <div class="card"><b class="text-cyan-300">ตัวอย่างที่ 1: ตรวจการตั้งฉาก</b><br><span class="vec">A</span> = (3, 4), <span class="vec">B</span> = (4, −3)<br>A·B = (3)(4) + (4)(−3) = 12 − 12 = <b>0</b><br>✅ จึงตั้งฉากกัน</div>
+        <div class="card"><b class="text-fuchsia-300">ตัวอย่างที่ 2: หามุม</b><br><span class="vec">A</span> = (1, 0), <span class="vec">B</span> = (1, 1)<br>A·B = 1, |A| = 1, |B| = √2<br>cos θ = 1/√2 → <b>θ = 45°</b></div>
+        <div class="card"><b class="text-amber-300">ตัวอย่างที่ 3: งานในฟิสิกส์</b><br>W = <span class="vec">F</span>·<span class="vec">d</span><br><span class="vec">F</span> = (10, 0) N, <span class="vec">d</span> = (3, 4) m<br>W = 30 + 0 = <b>30 J</b></div>
+      </div>
+      <p class="text-sm text-slate-400 mt-4">📌 สมบัติ: <span class="vec">A</span>·<span class="vec">B</span> = <span class="vec">B</span>·<span class="vec">A</span> และ <span class="vec">A</span>·<span class="vec">A</span> = |<span class="vec">A</span>|²</p>
+      <div class="mt-5 rounded-2xl border border-fuchsia-400/30 bg-fuchsia-500/5 p-5">
+        <p class="font-semibold">🧠 ทดสอบความเข้าใจ: <span class="vec">A</span> = (2, 3) และ <span class="vec">B</span> = (6, −4) ตั้งฉากกันหรือไม่?</p>
+        <div class="flex gap-2 mt-3"><button class="quiz-btn btn btn-ghost btn-sm" data-ans="1">ตั้งฉาก</button><button class="quiz-btn btn btn-ghost btn-sm" data-ans="0">ไม่ตั้งฉาก</button></div>
+        <p id="quizFb" class="mt-3 text-sm"></p>
+      </div>
+    </div>
+
+    <!-- ---------- TOPIC 6 ---------- -->
+    <div class="tab-panel hidden" data-panel="5">
+      <h3 class="text-2xl font-bold">6. การประยุกต์ใช้<span class="gradient-text">ในชีวิตจริง</span></h3>
+      <div class="grid lg:grid-cols-3 gap-4 mt-5 text-sm leading-relaxed">
+        <div class="card">
+          <div class="text-3xl">⚙️</div><h4 class="font-semibold text-cyan-300 text-base mt-2">แรงในฟิสิกส์</h4>
+          <p class="text-slate-300 mt-2">แรงหลายแรงที่กระทำต่อวัตถุรวมกันเป็นแรงลัพธ์ Σ<span class="vec">F</span> = <span class="vec">F</span>₁ + <span class="vec">F</span>₂ + …</p>
+          <div class="formula text-xs mt-3"><span class="vec">F</span>₁ = (30, 0) N, <span class="vec">F</span>₂ = (0, 40) N<br>Σ<span class="vec">F</span> = (30, 40) N<br>|Σ<span class="vec">F</span>| = 50 N, θ ≈ 53.13°</div>
+          <p class="text-slate-400 mt-2">ถ้า Σ<span class="vec">F</span> = 0 วัตถุอยู่ในสภาพสมดุล</p>
+        </div>
+        <div class="card">
+          <div class="text-3xl">✈️</div><h4 class="font-semibold text-fuchsia-300 text-base mt-2">การนำทาง & ความเร็วลม</h4>
+          <p class="text-slate-300 mt-2">เครื่องบินมุ่งหน้าทิศเหนือ 200 km/h ขณะลมพัดไปทางทิศตะวันออก 50 km/h</p>
+          <div class="formula pink text-xs mt-3"><span class="vec">v</span> = (50, 200) km/h<br>|<span class="vec">v</span>| = √(50² + 200²) ≈ 206.16 km/h<br>เบี่ยงไปทางตะวันออก ≈ 14.04°</div>
+          <p class="text-slate-400 mt-2">นักบินต้องหันหัวเครื่องสวนลมเพื่อชดเชยการเบี่ยงเบน</p>
+        </div>
+        <div class="card">
+          <div class="text-3xl">🎮</div><h4 class="font-semibold text-amber-300 text-base mt-2">การพัฒนาเกม</h4>
+          <p class="text-slate-300 mt-2">ตำแหน่ง ความเร็ว และทิศการมองของตัวละครล้วนเป็นเวกเตอร์</p>
+          <ul class="list-disc pl-5 mt-2 text-slate-300 space-y-1">
+            <li>ตำแหน่งใหม่ = ตำแหน่งเดิม + ความเร็ว × เวลา</li>
+            <li>Normalize เพื่อไม่ให้เดินแนวทแยงเร็วขึ้น √2 เท่า</li>
+            <li>Dot Product ตรวจว่าศัตรูอยู่ด้านหน้าหรือด้านหลัง</li>
+            <li>ระยะห่าง = |<span class="vec">B</span> − <span class="vec">A</span>|</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card mt-5">
+        <h4 class="font-semibold text-sm text-slate-300 mb-2">💻 ตัวอย่างโค้ด JavaScript ในเกม</h4>
+<pre class="overflow-x-auto bg-slate-950/80 rounded-xl p-4 text-emerald-200"><code>// เคลื่อนที่ตัวละครด้วยเวกเตอร์
+let pos   = { x: 0, y: 0 };
+let input = { x: 1, y: 1 };                      // กดขวา + ขึ้นพร้อมกัน
+const len = Math.hypot(input.x, input.y);        // ขนาดของเวกเตอร์
+const dir = { x: input.x / len, y: input.y / len }; // เวกเตอร์หนึ่งหน่วย
+const speed = 5;
+pos.x += dir.x * speed * dt;
+pos.y += dir.y * speed * dt;
+
+// ศัตรูอยู่ด้านหน้าผู้เล่นหรือไม่? (ใช้ Dot Product)
+const toEnemy = { x: enemy.x - pos.x, y: enemy.y - pos.y };
+const isInFront = facing.x * toEnemy.x + facing.y * toEnemy.y > 0;</code></pre>
+      </div>
+      <div class="mt-4"><span class="chip">🛰️ GPS & แผนที่</span><span class="chip">🤖 หุ่นยนต์</span><span class="chip">🎬 กราฟิกส์ 3 มิติ</span><span class="chip">🏗️ วิศวกรรมโครงสร้าง</span><span class="chip">🧠 AI (Word Vectors)</span><span class="chip">⚽ วิเคราะห์กีฬา</span></div>
+    </div>
+
+    <div class="flex items-center justify-between mt-8 pt-5 border-t border-slate-700/50">
+      <button id="prevTab" class="btn btn-ghost btn-sm">← บทก่อนหน้า</button>
+      <span id="tabIndicator" class="text-sm text-slate-400">บทที่ 1 / 6</span>
+      <button id="nextTab" class="btn btn-ghost btn-sm">บทถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- ---------- VISUALIZER ---------- -->
+  <div id="visualizer" class="mt-14 scroll-mt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-bold">🛰️ ตัวจำลองเวกเตอร์ <span class="gradient-text">Interactive Visualizer</span></h3>
+        <p class="text-slate-400 mt-1">เลื่อนแถบปรับค่าเพื่อดูผลลัพธ์แบบเรียลไทม์บนระนาบพิกัดฉาก</p>
+      </div>
+      <div class="seg w-full sm:w-72">
+        <button class="seg-btn vmode active" data-mode="add">A + B</button>
+        <button class="seg-btn vmode" data-mode="sub">A − B</button>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-5 gap-6">
+      <div class="lg:col-span-2 glass rounded-3xl p-5 space-y-6">
+        <div>
+          <h4 class="font-semibold text-cyan-300 mb-3">เวกเตอร์ <span class="vec">A</span></h4>
+          <label class="flex justify-between text-sm"><span>Aₓ</span><span id="axV" class="font-mono text-cyan-300"></span></label>
+          <input id="ax" type="range" min="-10" max="10" step="0.5" value="4" style="--c:#22d3ee" class="mt-2">
+          <label class="flex justify-between text-sm mt-4"><span>A<sub>y</sub></span><span id="ayV" class="font-mono text-cyan-300"></span></label>
+          <input id="ay" type="range" min="-10" max="10" step="0.5" value="2" style="--c:#22d3ee" class="mt-2">
+        </div>
+        <div>
+          <h4 class="font-semibold text-fuchsia-300 mb-3">เวกเตอร์ <span class="vec">B</span></h4>
+          <label class="flex justify-between text-sm"><span>Bₓ</span><span id="bxV" class="font-mono text-fuchsia-300"></span></label>
+          <input id="bx" type="range" min="-10" max="10" step="0.5" value="1" style="--c:#e879f9" class="mt-2">
+          <label class="flex justify-between text-sm mt-4"><span>B<sub>y</sub></span><span id="byV" class="font-mono text-fuchsia-300"></span></label>
+          <input id="by" type="range" min="-10" max="10" step="0.5" value="3" style="--c:#e879f9" class="mt-2">
+        </div>
+        <div>
+          <h4 class="text-sm text-slate-400 mb-2">ชุดค่าตัวอย่าง</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <button class="preset btn btn-ghost btn-sm" data-p="perp">⊥ ตั้งฉาก</button>
+            <button class="preset btn btn-ghost btn-sm" data-p="para">∥ ขนาน</button>
+            <button class="preset btn btn-ghost btn-sm" data-p="opp">⇄ ตรงข้าม</button>
+            <button class="preset btn btn-ghost btn-sm" data-p="rand">🎲 สุ่ม</button>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-3 glass rounded-3xl p-3">
+        <canvas id="vizCanvas" class="w-full h-[340px] sm:h-[460px] rounded-2xl block"></canvas>
+        <div class="flex flex-wrap gap-4 justify-center text-xs mt-3 text-slate-300">
+          <span><b class="text-cyan-300">━━</b> เวกเตอร์ A</span><span><b class="text-fuchsia-300">━━</b> เวกเตอร์ B</span><span><b class="text-amber-300">━━</b> เวกเตอร์ลัพธ์ R</span><span><b class="text-emerald-300">◠</b> มุมระหว่าง A และ B</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+      <div class="stat"><div class="lbl">เวกเตอร์ A</div><div id="sA" class="val text-cyan-300"></div><div id="sAang" class="text-xs text-slate-400 font-mono mt-1"></div></div>
+      <div class="stat"><div class="lbl">เวกเตอร์ B</div><div id="sB" class="val text-fuchsia-300"></div><div id="sBang" class="text-xs text-slate-400 font-mono mt-1"></div></div>
+      <div class="stat"><div class="lbl" id="sRlbl">เวกเตอร์ลัพธ์ R = A + B</div><div id="sR" class="val text-amber-300"></div><div id="sRcalc" class="text-xs text-slate-400 font-mono mt-1"></div></div>
+      <div class="stat"><div class="lbl">ขนาดและทิศของ R</div><div id="sRmag" class="val text-amber-300"></div><div id="sRang" class="text-xs text-slate-400 font-mono mt-1"></div></div>
+      <div class="stat sm:col-span-2"><div class="lbl">ผลคูณเชิงสเกลาร์ A·B</div><div id="sDot" class="val text-emerald-300 text-lg"></div><div id="sDotCalc" class="text-xs text-slate-400 font-mono mt-1 break-words"></div></div>
+      <div class="stat sm:col-span-2"><div class="lbl">มุมระหว่าง A และ B</div><div id="sTheta" class="val text-emerald-300 text-lg"></div><div id="sRel" class="text-xs text-slate-300 mt-1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GAME ===================== -->
+<section id="game" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <span class="chip text-amber-300 border-amber-400/40">🎮 มินิเกม</span>
+    <h2 class="text-3xl sm:text-4xl font-bold mt-3">Vector <span class="gradient-text">Navigator</span> 🚀</h2>
+    <p class="text-slate-400 mt-3">นำจรวดไปยังสถานีเป้าหมายด้วยเวกเตอร์ที่แม่นยำ หลบอุกกาบาตและกำแพงพลังงาน ยิ่งด่านสูงยิ่งท้าทาย!</p>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 glass rounded-3xl p-3">
+      <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+        <div class="stat !py-2"><div class="lbl">คะแนน</div><div id="gScore" class="val text-amber-300 text-lg">0</div></div>
+        <div class="stat !py-2"><div class="lbl">ด่าน</div><div id="gLevel" class="val text-cyan-300 text-lg">1</div></div>
+        <div class="stat !py-2"><div class="lbl">พลังชีวิต</div><div id="gLives" class="text-sm sm:text-base leading-7">❤️❤️❤️</div></div>
+        <div class="stat !py-2"><div class="lbl">สถิติสูงสุด</div><div id="gBest" class="val text-fuchsia-300 text-lg">0</div></div>
+      </div>
+      <div id="gameWrap" class="relative">
+        <canvas id="gameCanvas" class="w-full h-[400px] sm:h-[480px] lg:h-[540px] rounded-2xl block"></canvas>
+        <div id="overlay" class="hidden absolute inset-0 rounded-2xl bg-slate-950/85 backdrop-blur-sm grid place-items-center text-center p-6">
+          <div>
+            <div class="text-5xl mb-3">🛸</div>
+            <h3 class="text-2xl font-bold text-rose-300">ภารกิจล้มเหลว!</h3>
+            <p class="mt-2 text-slate-300">พลังชีวิตหมดแล้ว แต่ประสบการณ์ยังอยู่ 💪</p>
+            <div class="mt-5 grid grid-cols-3 gap-3">
+              <div class="stat"><div class="lbl">คะแนน</div><div id="ovScore" class="val text-amber-300 text-xl">0</div></div>
+              <div class="stat"><div class="lbl">ถึงด่าน</div><div id="ovLevel" class="val text-cyan-300 text-xl">1</div></div>
+              <div class="stat"><div class="lbl">สถิติสูงสุด</div><div id="ovBest" class="val text-fuchsia-300 text-xl">0</div></div>
+            </div>
+            <button id="ovRestart" class="btn btn-primary mt-6">🔄 เริ่มเล่นใหม่</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="glass rounded-3xl p-5 space-y-4">
+      <div class="card !p-4 text-sm space-y-1">
+        <div class="flex justify-between"><span class="text-slate-400">📍 จุดเริ่ม S</span><b id="gStart" class="font-mono text-cyan-300"></b></div>
+        <div class="flex justify-between"><span class="text-slate-400">🎯 เป้าหมาย T</span><b id="gTarget" class="font-mono text-emerald-300"></b></div>
+        <p id="gInfo" class="text-xs text-amber-200/90 pt-2 border-t border-slate-700/50 mt-2"></p>
+      </div>
+      <div class="seg">
+        <button class="seg-btn gmode active" data-mode="comp">โหมดองค์ประกอบ (vx, vy)</button>
+        <button class="seg-btn gmode" data-mode="polar">โหมดเชิงขั้ว (r, θ)</button>
+      </div>
+      <div id="compInputs" class="grid grid-cols-2 gap-3">
+        <label class="text-sm text-cyan-300">vx<input id="gvx" type="number" step="0.1" value="3" class="num mt-1"></label>
+        <label class="text-sm text-fuchsia-300">vy<input id="gvy" type="number" step="0.1" value="4" class="num mt-1"></label>
+      </div>
+      <div id="polarInputs" class="hidden grid grid-cols-2 gap-3">
+        <label class="text-sm text-cyan-300">ขนาด r<input id="gmag" type="number" step="0.1" min="0" value="5" class="num mt-1"></label>
+        <label class="text-sm text-fuchsia-300">มุม θ (องศา)<input id="gang" type="number" step="0.1" value="53.1" class="num mt-1"></label>
+      </div>
+      <p id="convText" class="text-xs text-slate-400 font-mono"></p>
+      <button id="launchBtn" class="btn btn-primary w-full text-lg">🚀 ปล่อยจรวด!</button>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="hintBtn" class="btn btn-ghost btn-sm">💡 คำใบ้ (−50)</button>
+        <button id="restartBtn" class="btn btn-ghost btn-sm">🔄 เริ่มใหม่</button>
+      </div>
+      <div id="gFeedback" class="rounded-2xl border p-4 text-sm leading-relaxed"></div>
+      <details class="text-sm text-slate-400">
+        <summary class="cursor-pointer text-slate-300">📖 วิธีเล่น</summary>
+        <ul class="list-disc pl-5 mt-2 space-y-1">
+          <li>เวกเตอร์การเคลื่อนที่ = เป้าหมาย − จุดเริ่ม = (Tₓ − Sₓ, T<sub>y</sub> − S<sub>y</sub>)</li>
+          <li>โหมดเชิงขั้ว: r = √(vx² + vy²), θ = มุมวัดทวนเข็มจากแกน +x</li>
+          <li>ยิงเข้าเป้าครั้งแรกได้โบนัส +50 ความแม่นยำสูงได้ +30</li>
+          <li>พลาดหรือชนสิ่งกีดขวางเสีย 1 พลังชีวิต ทุก 3 ด่านได้พลังชีวิตคืน 1</li>
+          <li>กด Enter ในช่องกรอกค่าเพื่อปล่อยจรวดได้ทันที</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== E-BOOK ===================== -->
+<section id="ebook" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+  <div class="text-center max-w-2xl mx-auto mb-8">
+    <span class="chip text-emerald-300 border-emerald-400/40">📚 E-book</span>
+    <h2 class="text-3xl sm:text-4xl font-bold mt-3">E-book <span class="gradient-text">เวกเตอร์ฉบับสมบูรณ์</span></h2>
+    <p class="text-slate-400 mt-3">อ่านเนื้อหาฉบับเต็ม แบบฝึกหัด และเฉลยละเอียด ได้ทุกที่ทุกเวลา</p>
+  </div>
+  <div class="flex flex-wrap items-center justify-center gap-3 mb-5">
+    <div class="seg w-56">
+      <button class="seg-btn eratio active" data-r="16/9">16:9</button>
+      <button class="seg-btn eratio" data-r="210/297">A4</button>
+    </div>
+    <button id="fsBtn" class="btn btn-primary btn-sm">⛶ เปิดอ่านแบบเต็มจอ</button>
+    <button id="newTabBtn" class="btn btn-ghost btn-sm">↗ เปิดในแท็บใหม่</button>
+  </div>
+  <div id="ebookOuter" class="mx-auto transition-all">
+    <div id="ebookWrap" class="relative w-full rounded-3xl overflow-hidden border border-cyan-400/20 bg-slate-950 shadow-[0_0_60px_rgba(34,211,238,.12)]" style="aspect-ratio:16/9">
+      <!-- =====================================================================
+           📘 วิธีใส่ลิงก์ E-book : แทนที่ค่า src="" ของแท็ก <iframe id="ebookFrame"> ด้านล่าง
+           ---------------------------------------------------------------------
+           ▶ FlipHTML5        : src="https://online.fliphtml5.com/xxxxx/yyyy/"
+                                (FlipHTML5 > Share > Embed > คัดลอก URL ในโค้ด iframe)
+           ▶ Canva            : src="https://www.canva.com/design/DAxxxxxxxxx/view?embed"
+                                (Canva > แชร์ > เพิ่มเติม > ฝัง (Embed) > คัดลอกลิงก์ฝัง)
+           ▶ Heyzine          : src="https://heyzine.com/flip-book/xxxxxxxxxx.html"
+                                (Heyzine > Share > Embed > คัดลอก URL)
+           ▶ Google Drive PDF : src="https://drive.google.com/file/d/FILE_ID/preview"
+                                (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์" และเปลี่ยน /view เป็น /preview)
+           เมื่อใส่ src แล้ว ภาพตัวอย่าง (placeholder) จะถูกซ่อนโดยอัตโนมัติ
+           ===================================================================== -->
+      <!-- 👇👇 แก้ไขค่า src ตรงนี้ 👇👇 -->
+      <iframe id="ebookFrame" src="" class="absolute inset-0 w-full h-full border-0" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="E-book เรื่องเวกเตอร์"></iframe>
+      <!-- 👆👆 แก้ไขค่า src ตรงนี้ 👆👆 -->
+
+      <div id="ebookPlaceholder" class="absolute inset-0 flex items-center justify-center gap-6 md:gap-10 p-4 sm:p-8 bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,.14),transparent_65%)]">
+        <div class="book relative h-[80%] aspect-[3/4] rounded-r-2xl rounded-l-md bg-gradient-to-br from-indigo-600 via-violet-700 to-fuchsia-700 shadow-2xl p-[6%] flex flex-col justify-between text-white overflow-hidden">
+          <div class="text-[clamp(7px,1.2vw,13px)] tracking-widest opacity-80 pl-[6%]">E-BOOK • คณิตศาสตร์</div>
+          <div class="pl-[6%]">
+            <div class="text-[clamp(24px,5vw,60px)] leading-none">➶</div>
+            <div class="font-bold text-[clamp(13px,2.4vw,30px)] leading-tight mt-2">เวกเตอร์ 101</div>
+            <div class="text-[clamp(7px,1.1vw,13px)] opacity-80">คู่มือนักสำรวจจักรวาล</div>
+          </div>
+          <div class="text-[clamp(6px,.9vw,11px)] opacity-70 pl-[6%]">VectorVerse Academy</div>
+        </div>
+        <div class="hidden md:block max-w-sm">
+          <h3 class="text-xl font-bold">📖 สารบัญ</h3>
+          <ol class="mt-3 space-y-1 text-sm text-slate-300 list-decimal pl-5">
+            <li>สเกลาร์และเวกเตอร์</li><li>ขนาด ทิศทาง และเวกเตอร์หนึ่งหน่วย</li><li>การบวกและลบเวกเตอร์</li><li>การคูณเวกเตอร์ด้วยสเกลาร์</li><li>ผลคูณเชิงสเกลาร์</li><li>การประยุกต์ใช้และแบบฝึกหัด</li>
+          </ol>
+          <p class="mt-4 text-xs text-amber-200/90 border border-amber-400/30 bg-amber-500/10 rounded-xl p-3">⚙️ ยังไม่ได้เชื่อมต่อไฟล์ E-book — ผู้สอนสามารถใส่ลิงก์จาก FlipHTML5, Canva, Heyzine หรือ Google Drive ได้ที่ค่า <code class="text-amber-100">src</code> ของ iframe (id="ebookFrame")</p>
+        </div>
+      </div>
+      <button id="fsInner" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-xl bg-slate-900/80 border border-cyan-400/30 text-cyan-300 grid place-items-center hover:bg-slate-800" title="สลับโหมดเต็มจอ">⛶</button>
+    </div>
+  </div>
+  <p id="ebookMsg" class="text-center text-xs text-slate-500 mt-4">💡 รองรับ FlipHTML5, Canva, Heyzine และ Google Drive PDF</p>
+</section>
+
+<footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
+  <p>© VectorVerse — สื่อการเรียนรู้เรื่องเวกเตอร์แบบโต้ตอบ 🚀 สร้างด้วย HTML5 Canvas, Tailwind CSS และ JavaScript</p>
+</footer>
+
+<script>
+/* ================= UTILITIES ================= */
+const $ = s => document.querySelector(s), $ = s => [...document.querySelectorAll(s)];
+const CA = '#22d3ee', CB = '#e879f9', CR = '#fbbf24', CG = '#4ade80';
+const fmt = (n, d = 2) => { if (!isFinite(n)) return '—'; const v = +n.toFixed(d); return String(Object.is(v, -0) ? 0 : v); };
+const fp = (n, d = 2) => n < 0 ? `(${fmt(n, d)})` : fmt(n, d);
+const angDeg = (x, y) => { let a = Math.atan2(y, x) * 180 / Math.PI; return a < 0 ? a + 360 : a; };
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const rf = (a, b) => Math.random() * (b - a) + a;
+
+/* ===== Cartesian Plane (+Y ขึ้นบน, จุดกำเนิดอยู่กลาง) ===== */
+class Plane {
+  constructor(canvas, rx = 10, ry = 10) { this.c = canvas; this.ctx = canvas.getContext('2d'); this.rx = rx; this.ry = ry; this.resize(); }
+  resize() {
+    const r = this.c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+    this.c.width = Math.round(this.w * d); this.c.height = Math.round(this.h * d);
+    this.ctx.setTransform(d, 0, 0, d, 0, 0); this.fit();
+  }
+  setRange(rx, ry = rx) { this.rx = rx; this.ry = ry; this.fit(); }
+  fit() { this.s = Math.min(this.w / (2 * this.rx), this.h / (2 * this.ry)); this.ox = this.w / 2; this.oy = this.h / 2; }
+  X(x) { return this.ox + x * this.s; }
+  Y(y) { return this.oy - y * this.s; }
+  grid() {
+    const c = this.ctx, s = this.s, w = this.w, h = this.h, ox = this.ox, oy = this.oy;
+    c.save(); c.setLineDash([]); c.fillStyle = '#060a1c'; c.fillRect(0, 0, w, h);
+    const xm = Math.ceil(ox / s), ym = Math.ceil(oy / s);
+    let step = 1; for (const st of [1, 2, 5, 10, 20, 50]) { step = st; if (st * s >= 30) break; }
+    c.lineWidth = 1;
+    if (s >= 7) {
+      c.strokeStyle = 'rgba(148,163,184,.07)'; c.beginPath();
+      for (let i = -xm; i <= xm; i++) { const x = Math.round(this.X(i)) + .5; c.moveTo(x, 0); c.lineTo(x, h); }
+      for (let j = -ym; j <= ym; j++) { const y = Math.round(this.Y(j)) + .5; c.moveTo(0, y); c.lineTo(w, y); }
+      c.stroke();
+    }
+    c.strokeStyle = 'rgba(56,189,248,.17)'; c.beginPath();
+    for (let i = -Math.floor(xm / step) * step; i <= xm; i += step) { const x = Math.round(this.X(i)) + .5; c.moveTo(x, 0); c.lineTo(x, h); }
+    for (let j = -Math.floor(ym / step) * step; j <= ym; j += step) { const y = Math.round(this.Y(j)) + .5; c.moveTo(0, y); c.lineTo(w, y); }
+    c.stroke();
+    c.strokeStyle = 'rgba(226,232,240,.75)'; c.lineWidth = 1.5; c.beginPath();
+    c.moveTo(0, oy); c.lineTo(w, oy); c.moveTo(ox, h); c.lineTo(ox, 0); c.stroke();
+    c.fillStyle = 'rgba(226,232,240,.9)';
+    c.beginPath(); c.moveTo(w - 1, oy); c.lineTo(w - 10, oy - 5); c.lineTo(w - 10, oy + 5); c.fill();
+    c.beginPath(); c.moveTo(ox, 1); c.lineTo(ox - 5, 10); c.lineTo(ox + 5, 10); c.fill();
+    c.font = '10px "JetBrains Mono", monospace'; c.fillStyle = 'rgba(186,200,220,.75)'; c.strokeStyle = 'rgba(226,232,240,.6)'; c.lineWidth = 1;
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (let i = step; i <= xm; i += step) for (const v of [i, -i]) {
+      const x = this.X(v); if (x < 10 || x > w - 18) continue;
+      c.beginPath(); c.moveTo(x, oy - 3); c.lineTo(x, oy + 3); c.stroke();
+      if (v === -step && step * s < 52) continue; c.fillText(v, x, oy + 5);
+    }
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (let j = step; j <= ym; j += step) for (const v of [j, -j]) {
+      const y = this.Y(v); if (y < 16 || y > h - 8) continue;
+      c.beginPath(); c.moveTo(ox - 3, y); c.lineTo(ox + 3, y); c.stroke(); c.fillText(v, ox - 6, y);
+    }
+    c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(ox, oy, 3.5, 0, Math.PI * 2); c.fill();
+    c.font = '600 11px "JetBrains Mono", monospace'; c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText('(0,0)', ox - 5, oy + 5);
+    c.fillStyle = '#e2e8f0'; c.font = 'italic 600 14px Prompt, sans-serif';
+    c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('x', w - 6, oy - 6);
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('y', ox + 9, 2);
+    c.restore();
+  }
+  arrow(x1, y1, x2, y2, color, o = {}) {
+    const c = this.ctx, a = this.X(x1), b = this.Y(y1), p = this.X(x2), q = this.Y(y2), dx = p - a, dy = q - b, L = Math.hypot(dx, dy);
+    c.save(); c.strokeStyle = c.fillStyle = color; c.lineWidth = o.w || 3; c.globalAlpha = o.alpha ?? 1;
+    c.shadowColor = color; c.shadowBlur = o.glow ?? 10; c.lineCap = 'round';
+    if (L < 2) { c.beginPath(); c.arc(a, b, 4, 0, Math.PI * 2); c.fill(); c.restore(); return; }
+    const ang = Math.atan2(dy, dx), hl = Math.min(14, L * .45), hw = hl * .55;
+    if (o.dash) c.setLineDash(o.dash);
+    c.beginPath(); c.moveTo(a, b); c.lineTo(p - Math.cos(ang) * hl * .8, q - Math.sin(ang) * hl * .8); c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.moveTo(p, q);
+    c.lineTo(p - Math.cos(ang) * hl + Math.sin(ang) * hw, q - Math.sin(ang) * hl - Math.cos(ang) * hw);
+    c.lineTo(p - Math.cos(ang) * hl - Math.sin(ang) * hw, q - Math.sin(ang) * hl + Math.cos(ang) * hw);
+    c.closePath(); c.fill();
+    if (o.label) {
+      c.shadowBlur = 0; c.globalAlpha = 1; const nx = -dy / L, ny = dx / L, off = o.off ?? 14;
+      c.font = 'bold 14px Prompt, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(o.label, (a + p) / 2 + nx * off, (b + q) / 2 + ny * off);
+    }
+    c.restore();
+  }
+  text(str, x, y, color = '#e2e8f0', o = {}) {
+    const c = this.ctx; c.save(); c.font = o.font || '600 12px Prompt, sans-serif'; c.fillStyle = color;
+    c.textAlign = o.align || 'left'; c.textBaseline = o.base || 'bottom';
+    c.fillText(str, this.X(x) + (o.dx || 0), this.Y(y) + (o.dy || 0)); c.restore();
+  }
+  angleArc(a1, a2, rpx, color, label) {
+    let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    const c = this.ctx; c.save(); c.strokeStyle = color; c.lineWidth = 2;
+    c.beginPath(); c.arc(this.ox, this.oy, rpx, -a1, -(a1 + d), d > 0); c.stroke();
+    if (label) { const m = a1 + d / 2; c.fillStyle = color; c.font = '600 13px Prompt, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, this.ox + Math.cos(m) * (rpx + 13), this.oy - Math.sin(m) * (rpx + 13)); }
+    c.restore();
+  }
+  ccwArc(deg, rpx, color, label) {
+    const c = this.ctx, t = deg * Math.PI / 180; c.save(); c.strokeStyle = color; c.lineWidth = 2;
+    c.beginPath(); c.arc(this.ox, this.oy, rpx, 0, -t, true); c.stroke();
+    if (label) { c.fillStyle = color; c.font = '600 13px Prompt, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, this.ox + Math.cos(t / 2) * (rpx + 13), this.oy - Math.sin(t / 2) * (rpx + 13)); }
+    c.restore();
+  }
+  panel(lines) {
+    const c = this.ctx; c.save(); c.font = '600 12px "JetBrains Mono", monospace';
+    const w = Math.max(...lines.map(l => c.measureText(l).width)) + 20, h = lines.length * 18 + 12;
+    c.fillStyle = 'rgba(2,6,23,.78)'; c.strokeStyle = 'rgba(34,211,238,.3)'; c.beginPath();
+    c.roundRect ? c.roundRect(10, 10, w, h, 10) : c.rect(10, 10, w, h); c.fill(); c.stroke();
+    c.fillStyle = '#e2e8f0'; c.textBaseline = 'top'; lines.forEach((l, i) => c.fillText(l, 20, 18 + i * 18)); c.restore();
+  }
+}
+
+/* ================= NAVBAR ================= */
+$('#menuBtn').addEventListener('click', () => $('#mobileMenu').classList.toggle('hidden'));
+$('#mobileMenu a').forEach(a => a.addEventListener('click', () => $('#mobileMenu').classList.add('hidden')));
+const navObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) $('.nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+['home', 'lesson', 'game', 'ebook'].forEach(id => navObs.observe(document.getElementById(id)));
+
+/* ================= HERO ================= */
+const hp = new Plane($('#heroCanvas'), 5, 5);
+function heroLoop(t) {
+  const a = t / 2600, r = 3.4 + .6 * Math.sin(t / 1400), x = r * Math.cos(a), y = r * Math.sin(a);
+  hp.grid();
+  hp.arrow(0, 0, x, 0, CA, { w: 2, dash: [5, 5], glow: 0, alpha: .85 });
+  hp.arrow(x, 0, x, y, CB, { w: 2, dash: [5, 5], glow: 0, alpha: .85 });
+  hp.ccwArc(angDeg(x, y), 26, CG, 'θ');
+  hp.arrow(0, 0, x, y, CR, { w: 4, label: 'A', off: -16 });
+  hp.panel([`A = (${fmt(x, 1)}, ${fmt(y, 1)})`, `|A| = ${fmt(r, 2)}`, `θ = ${fmt(angDeg(x, y), 1)}°`]);
+  requestAnimationFrame(heroLoop);
+}
+
+/* ================= TABS ================= */
+let curTab = 0;
+function showTab(i) {
+  curTab = (i + 6) % 6;
+  $('.tab-btn').forEach(b => b.classList.toggle('active', +b.dataset.tab === curTab));
+  $('.tab-panel').forEach(p => p.classList.toggle('hidden', +p.dataset.panel !== curTab));
+  $('#tabIndicator').textContent = `บทที่ ${curTab + 1} / 6`;
+  if (curTab === 1) { p2.resize(); uvDraw(); }
+  if (curTab === 3) { p4.resize(); smDraw(); }
+  $(`.tab-btn[data-tab="${curTab}"]`).scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+}
+$('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(+b.dataset.tab)));
+$('#prevTab').addEventListener('click', () => showTab(curTab - 1));
+$('#nextTab').addEventListener('click', () => showTab(curTab + 1));
+
+/* --- หัวข้อ 2: เครื่องคำนวณเวกเตอร์ --- */
+const p2 = new Plane($('#uvCanvas'), 4, 4);
+function uvDraw() {
+  const x = parseFloat($('#uvx').value) || 0, y = parseFloat($('#uvy').value) || 0, m = Math.hypot(x, y), th = angDeg(x, y);
+  $('#uvIJ').textContent = `A = (${fmt(x)}, ${fmt(y)}) = ${fmt(x)}î ${y < 0 ? '−' : '+'} ${fmt(Math.abs(y))}ĵ`;
+  $('#uvMag').textContent = `|A| = √(${fp(x)}² + ${fp(y)}²) = √${fmt(x * x + y * y)} ≈ ${fmt(m, 3)}`;
+  let q;
+  if (m === 0) q = 'เวกเตอร์ศูนย์ ไม่มีทิศทาง';
+  else if (x === 0) q = `x = 0 → อยู่บนแกน y ดังนั้น θ = ${y > 0 ? 90 : 270}°`;
+  else {
+    const raw = Math.atan(y / x) * 180 / Math.PI;
+    const adj = x < 0 ? ' + 180° (จตุภาคที่ 2 หรือ 3)' : (y < 0 ? ' + 360° (จตุภาคที่ 4)' : ' (ไม่ต้องปรับ)');
+    q = `arctan(${fp(y)}/${fp(x)}) = ${fmt(raw)}°${adj} → θ = ${fmt(th)}°`;
+  }
+  $('#uvAng').textContent = q;
+  $('#uvUnit').textContent = m ? `Â = (${fp(x)}/${fmt(m, 3)}, ${fp(y)}/${fmt(m, 3)}) ≈ (${fmt(x / m, 3)}, ${fmt(y / m, 3)})` : 'Â ไม่นิยาม (หารด้วยศูนย์ไม่ได้)';
+  p2.setRange(Math.max(2.5, Math.ceil(Math.max(Math.abs(x), Math.abs(y))) + 1.2)); p2.grid();
+  const c = p2.ctx; c.save(); c.strokeStyle = 'rgba(74,222,128,.35)'; c.setLineDash([4, 5]); c.beginPath(); c.arc(p2.ox, p2.oy, p2.s, 0, Math.PI * 2); c.stroke(); c.restore();
+  if (m) {
+    p2.arrow(0, 0, x, 0, CA, { w: 2, dash: [5, 5], glow: 0, label: 'x', off: y >= 0 ? 12 : -12 });
+    p2.arrow(x, 0, x, y, CB, { w: 2, dash: [5, 5], glow: 0, label: 'y' });
+    p2.ccwArc(th, 30, CR, 'θ');
+    p2.arrow(0, 0, x, y, CR, { w: 3.5, label: 'A', off: -16 });
+    p2.arrow(0, 0, x / m, y / m, CG, { w: 4, glow: 14 });
+    p2.text(`(${fmt(x, 1)}, ${fmt(y, 1)})`, x, y, CR, { dx: 8, dy: -4 });
+  }
+}
+['#uvx', '#uvy'].forEach(s => $(s).addEventListener('input', uvDraw));
+
+/* --- หัวข้อ 4: การคูณด้วยสเกลาร์ --- */
+const p4 = new Plane($('#smCanvas'), 7, 4.5);
+function smDraw() {
+  const k = +$('#kSlider').value, kx = 2 * k, ky = k, ks = fmt(k, 1);
+  $('#kVal').textContent = ks;
+  p4.grid();
+  p4.arrow(0, 0, kx, ky, CR, { w: 5, alpha: .9, label: `${ks}A`, off: -18 });
+  p4.arrow(0, 0, 2, 1, CA, { w: 2.5, label: 'A', off: 14 });
+  $('#kInfo').innerHTML = `${ks}A = (${ks} × 2, ${ks} × 1) = (${fmt(kx)}, ${fmt(ky)})<br>|${ks}A| = |${ks}| × √5 ≈ ${fmt(Math.abs(k) * Math.sqrt(5), 3)}`;
+  let d, col;
+  if (k > 1) { d = '📈 k > 1 → เวกเตอร์ยาวขึ้น ทิศทางเดิม'; col = 'text-emerald-300'; }
+  else if (k === 1) { d = '🟰 k = 1 → เวกเตอร์เท่าเดิมทุกประการ'; col = 'text-cyan-300'; }
+  else if (k > 0) { d = '📉 0 < k < 1 → เวกเตอร์สั้นลง ทิศทางเดิม'; col = 'text-cyan-300'; }
+  else if (k === 0) { d = '⚫ k = 0 → ได้เวกเตอร์ศูนย์ (ไม่มีทิศทาง)'; col = 'text-slate-300'; }
+  else if (k > -1) { d = '🔄 −1 < k < 0 → สั้นลง และกลับทิศ'; col = 'text-fuchsia-300'; }
+  else if (k === -1) { d = '🔄 k = −1 → ขนาดเท่าเดิม แต่กลับทิศ (เวกเตอร์ตรงข้าม)'; col = 'text-fuchsia-300'; }
+  else { d = '🔄 k < −1 → ยาวขึ้น และกลับทิศ'; col = 'text-rose-300'; }
+  const el = $('#kDesc'); el.textContent = d; el.className = 'mt-3 text-sm font-semibold ' + col;
+}
+$('#kSlider').addEventListener('input', smDraw);
+
+/* --- Quiz --- */
+$('.quiz-btn').forEach(b => b.addEventListener('click', () => {
+  const ok = b.dataset.ans === '1', fb = $('#quizFb');
+  fb.innerHTML = ok ? '✅ <b>ถูกต้อง!</b> A·B = (2)(6) + (3)(−4) = 12 − 12 = 0 จึงตั้งฉากกัน'
+                    : '❌ <b>ยังไม่ถูก</b> ลองคำนวณ A·B = AₓBₓ + A<sub>y</sub>B<sub>y</sub> ดูอีกครั้ง ถ้าได้ 0 แปลว่าตั้งฉาก';
+  fb.className = 'mt-3 text-sm ' + (ok ? 'text-emerald-300' : 'text-rose-300');
+}));
+
+/* ================= VISUALIZER ================= */
+const vp = new Plane($('#vizCanvas'), 8, 8);
+let vMode = 'add';
+function vizDraw() {
+  const ax = +$('#ax').value, ay = +$('#ay').value, bx = +$('#bx').value, by = +$('#by').value, add = vMode === 'add';
+  $('#axV').textContent = fmt(ax, 1); $('#ayV').textContent = fmt(ay, 1); $('#bxV').textContent = fmt(bx, 1); $('#byV').textContent = fmt(by, 1);
+  const sg = add ? 1 : -1, rx = ax + sg * bx, ry = ay + sg * by;
+  const ext = Math.max(5, ...[ax, ay, bx, by, rx, ry].map(Math.abs));
+  vp.setRange(Math.ceil(ext) + 1.5); vp.grid();
+  const mA = Math.hypot(ax, ay), mB = Math.hypot(bx, by), mR = Math.hypot(rx, ry), dot = ax * bx + ay * by;
+  if (mA && mB) vp.angleArc(Math.atan2(ay, ax), Math.atan2(by, bx), 30, CG, 'θ');
+  if (add) {
+    vp.arrow(0, 0, bx, by, CB, { alpha: .35, dash: [6, 6], w: 2, glow: 0 });
+    vp.arrow(bx, by, rx, ry, CA, { alpha: .35, dash: [6, 6], w: 2, glow: 0 });
+    vp.arrow(0, 0, ax, ay, CA, { label: 'A' });
+    vp.arrow(ax, ay, rx, ry, CB, { label: 'B' });
+  } else {
+    vp.arrow(bx, by, ax, ay, CR, { dash: [4, 6], alpha: .45, w: 2, glow: 0 });
+    vp.arrow(0, 0, bx, by, CB, { label: 'B' });
+    vp.arrow(ax, ay, rx, ry, CB, { label: '−B', dash: [7, 6], alpha: .85 });
+    vp.arrow(0, 0, ax, ay, CA, { label: 'A' });
+  }
+  vp.arrow(0, 0, rx, ry, CR, { w: 4.5, label: add ? 'R = A + B' : 'R = A − B', off: -18 });
+  if (mR) vp.text(`(${fmt(rx, 1)}, ${fmt(ry, 1)})`, rx, ry, CR, { dx: 8, dy: -4 });
+
+  $('#sA').textContent = `(${fmt(ax)}, ${fmt(ay)})  |A| = ${fmt(mA)}`;
+  $('#sAang').textContent = mA ? `θA = ${fmt(angDeg(ax, ay), 1)}°` : 'θA ไม่นิยาม';
+  $('#sB').textContent = `(${fmt(bx)}, ${fmt(by)})  |B| = ${fmt(mB)}`;
+  $('#sBang').textContent = mB ? `θB = ${fmt(angDeg(bx, by), 1)}°` : 'θB ไม่นิยาม';
+  $('#sRlbl').textContent = add ? 'เวกเตอร์ลัพธ์ R = A + B' : 'เวกเตอร์ลัพธ์ R = A − B';
+  $('#sR').textContent = `R = (${fmt(rx)}, ${fmt(ry)})`;
+  $('#sRcalc').textContent = add ? `= (${fp(ax)} + ${fp(bx)}, ${fp(ay)} + ${fp(by)})` : `= (${fp(ax)} − ${fp(bx)}, ${fp(ay)} − ${fp(by)})`;
+  $('#sRmag').textContent = `|R| = ${fmt(mR)}`;
+  $('#sRang').textContent = mR ? `θR = ${fmt(angDeg(rx, ry), 1)}° (วัดจากแกน +x)` : 'R เป็นเวกเตอร์ศูนย์';
+  $('#sDot').textContent = `A·B = ${fmt(dot)}`;
+  $('#sDotCalc').textContent = `= ${fp(ax)}×${fp(bx)} + ${fp(ay)}×${fp(by)} = ${fmt(ax * bx)} + ${fp(ay * by)}`;
+  if (mA && mB) {
+    const cs = Math.max(-1, Math.min(1, dot / (mA * mB))), th = Math.acos(cs) * 180 / Math.PI;
+    $('#sTheta').textContent = `θ = ${fmt(th)}°  (cos θ = ${fmt(cs, 3)})`;
+    let rel;
+    if (Math.abs(dot) < 1e-9) rel = '⊥ ตั้งฉากกัน เพราะ A·B = 0';
+    else if (th < 0.01) rel = '∥ ขนานและมีทิศทางเดียวกัน (θ = 0°)';
+    else if (Math.abs(th - 180) < 0.01) rel = '⇄ ขนานแต่มีทิศทางตรงข้าม (θ = 180°)';
+    else if (dot > 0) rel = '◢ ทำมุมแหลมต่อกัน เพราะ A·B > 0';
+    else rel = '◣ ทำมุมป้านต่อกัน เพราะ A·B < 0';
+    $('#sRel').textContent = rel;
+  } else { $('#sTheta').textContent = 'θ ไม่นิยาม'; $('#sRel').textContent = 'มีเวกเตอร์ศูนย์ จึงหามุมไม่ได้'; }
+}
+['#ax', '#ay', '#bx', '#by'].forEach(s => $(s).addEventListener('input', vizDraw));
+$('.vmode').forEach(b => b.addEventListener('click', () => { vMode = b.dataset.mode; $('.vmode').forEach(x => x.classList.toggle('active', x === b)); vizDraw(); }));
+const PRESETS = { perp: [3, 2, -2, 3], para: [2, 1, 4, 2], opp: [3, 1, -3, -1] };
+$('.preset').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.p === 'rand' ? Array.from({ length: 4 }, () => ri(-12, 12) / 2) : PRESETS[b.dataset.p];
+  ['#ax', '#ay', '#bx', '#by'].forEach((s, i) => $(s).value = v[i]); vizDraw();
+}));
+
+/* ================= GAME: VECTOR NAVIGATOR ================= */
+const gp = new Plane($('#gameCanvas'), 10, 8);
+const G = {
+  level: 1, score: 0, lives: 3, mode: 'comp', state: 'aim', S: { x: 0, y: 0 }, T: { x: 3, y: 4 }, tR: .6,
+  ast: [], walls: [], rocket: { x: 0, y: 0, a: Math.PI / 2 }, flight: null, parts: [], trail: [], path: null, mark: null,
+  tries: 0, hint: false, hideRocket: false, last: 0, timer: null,
+  stars: Array.from({ length: 140 }, () => ({ x: rf(-30, 30), y: rf(-25, 25), r: rf(.5, 1.6), p: rf(0, 6) }))
+};
+let best = 0; try { best = +localStorage.getItem('vectorBest') || 0; } catch (e) {}
+
+function dps(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+  let t = L2 ? ((px - ax) * dx + (py - ay) * dy) / L2 : 0; t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+function segT(ax, ay, bx, by, cx, cy, dx, dy) {
+  const rx = bx - ax, ry = by - ay, sx = dx - cx, sy = dy - cy, den = rx * sy - ry * sx;
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((cx - ax) * sy - (cy - ay) * sx) / den, u = ((cx - ax) * ry - (cy - ay) * rx) / den;
+  return (t >= 0 && t <= 1 && u >= 0 && u <= 1) ? t : null;
+}
+function circT(ax, ay, vx, vy, cx, cy, r) {
+  const fx = ax - cx, fy = ay - cy, a = vx * vx + vy * vy, b = 2 * (fx * vx + fy * vy), c = fx * fx + fy * fy - r * r;
+  if (c <= 0) return 0; const D = b * b - 4 * a * c; if (D < 0 || a === 0) return null;
+  const t = (-b - Math.sqrt(D)) / (2 * a); return (t >= 0 && t <= 1) ? t : null;
+}
+function levelInfo(L) {
+  if (L === 1) return '🛠️ ด่านฝึก: จรวดเริ่มที่จุดกำเนิด (0,0) และมีเส้นเล็งช่วย';
+  if (L === 2) return '☄️ ไม่มีเส้นเล็งแล้ว! ระวังอุกกาบาตกลางอวกาศ';
+  if (L < 4) return '🧭 จรวดไม่ได้อยู่ที่จุดกำเนิด → เวกเตอร์ที่ใช้ = เป้าหมาย − จุดเริ่ม';
+  if (L < 6) return '⚡ มีกำแพงพลังงานเพิ่มเข้ามา ต้องเล็งให้แม่นยำ';
+  return '🔥 ด่านระดับสูง: เป้าหมายเล็กลงและสิ่งกีดขวางมากขึ้น!';
+}
+function setupLevel() {
+  const L = G.level;
+  G.S = L < 3 ? { x: 0, y: 0 } : { x: ri(-7, 7), y: ri(-5, 5) };
+  do { G.T = { x: ri(-9, 9), y: ri(-7, 7) }; } while (Math.hypot(G.T.x - G.S.x, G.T.y - G.S.y) < 4);
+  G.tR = L >= 6 ? .45 : .6; G.ast = []; G.walls = [];
+  const S = G.S, T = G.T, nA = L < 2 ? 0 : Math.min(1 + Math.floor(L / 1.5), 8);
+  let guard = 0;
+  while (G.ast.length < nA && guard++ < 600) {
+    const r = rf(.5, 1.1), x = rf(-9.5, 9.5), y = rf(-7.5, 7.5);
+    if (dps(x, y, S.x, S.y, T.x, T.y) < r + .7) continue;
+    if (Math.hypot(x - T.x, y - T.y) < r + 1.2 || Math.hypot(x - S.x, y - S.y) < r + 1.2) continue;
+    if (G.ast.some(a => Math.hypot(a.x - x, a.y - y) < a.r + r + .3)) continue;
+    G.ast.push({ x, y, r, rot: rf(0, 6), spin: rf(-.02, .02), pts: Array.from({ length: 11 }, () => rf(.8, 1.05)) });
+  }
+  const nW = L < 4 ? 0 : Math.min(Math.floor((L - 2) / 2), 4); guard = 0;
+  while (G.walls.length < nW && guard++ < 600) {
+    const cx = rf(-8, 8), cy = rf(-6, 6), len = rf(2, 4), an = rf(0, Math.PI);
+    const x1 = cx - Math.cos(an) * len / 2, y1 = cy - Math.sin(an) * len / 2, x2 = cx + Math.cos(an) * len / 2, y2 = cy + Math.sin(an) * len / 2;
+    if (segT(S.x, S.y, T.x, T.y, x1, y1, x2, y2) !== null) continue;
+    if (dps(x1, y1, S.x, S.y, T.x, T.y) < .7 || dps(x2, y2, S.x, S.y, T.x, T.y) < .7) continue;
+    if (dps(T.x, T.y, x1, y1, x2, y2) < 1.2 || dps(S.x, S.y, x1, y1, x2, y2) < 1.2) continue;
+    if (G.ast.some(a => dps(a.x, a.y, x1, y1, x2, y2) < a.r + .3)) continue;
+    G.walls.push({ x1, y1, x2, y2 });
+  }
+  G.rocket = { x: S.x, y: S.y, a: G.rocket.a }; G.flight = null; G.trail = []; G.path = null; G.mark = null;
+  G.tries = 0; G.hint = false; G.hideRocket = false; G.state = 'aim'; hud();
+}
+function hud() {
+  $('#gScore').textContent = G.score; $('#gLevel').textContent = G.level;
+  $('#gLives').textContent = G.lives > 0 ? '❤️'.repeat(G.lives) : '💀'; $('#gBest').textContent = best;
+  $('#gStart').textContent = `(${G.S.x}, ${G.S.y})`; $('#gTarget').textContent = `(${G.T.x}, ${G.T.y})`;
+  $('#gInfo').textContent = levelInfo(G.level);
+}
+const FB = { good: 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100', bad: 'border-rose-400/40 bg-rose-500/10 text-rose-100', warn: 'border-amber-400/40 bg-amber-500/10 text-amber-100', info: 'border-cyan-400/30 bg-cyan-500/10 text-cyan-100' };
+function feedback(html, t = 'info') { const el = $('#gFeedback'); el.className = 'rounded-2xl border p-4 text-sm leading-relaxed ' + FB[t]; el.innerHTML = html; }
+function aimVec() {
+  if (G.mode === 'comp') return { x: parseFloat($('#gvx').value) || 0, y: parseFloat($('#gvy').value) || 0 };
+  const m = parseFloat($('#gmag').value) || 0, t = (parseFloat($('#gang').value) || 0) * Math.PI / 180;
+  return { x: m * Math.cos(t), y: m * Math.sin(t) };
+}
+function convUpdate() {
+  const v = aimVec();
+  $('#convText').innerHTML = G.mode === 'comp'
+    ? `ขนาด |v| ≈ <b class="text-slate-200">${fmt(Math.hypot(v.x, v.y))}</b> &nbsp;•&nbsp; มุม θ ≈ <b class="text-slate-200">${fmt(angDeg(v.x, v.y), 1)}°</b>`
+    : `vx = r·cosθ ≈ <b class="text-slate-200">${fmt(v.x)}</b> &nbsp;•&nbsp; vy = r·sinθ ≈ <b class="text-slate-200">${fmt(v.y)}</b>`;
+}
+function setMode(m) {
+  G.mode = m; $('.gmode').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  $('#compInputs').classList.toggle('hidden', m !== 'comp'); $('#polarInputs').classList.toggle('hidden', m !== 'polar'); convUpdate();
+}
+function shake() { const w = $('#gameWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
+function explode(p, cols) {
+  for (let i = 0; i < 60; i++) {
+    const a = rf(0, Math.PI * 2), sp = rf(.001, .007);
+    G.parts.push({ x: p.x, y: p.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rf(500, 1200), max: 1200, col: cols[i % cols.length], r: rf(1.5, 3.5) });
+  }
+}
+function launch() {
+  if (G.state !== 'aim') return;
+  const v = aimVec(), L = Math.hypot(v.x, v.y), S = G.S;
+  if (L < .1) return feedback('⚠️ เวกเตอร์มีขนาดเป็นศูนย์ จรวดจึงไม่เคลื่อนที่! กรุณาใส่ค่าใหม่', 'warn');
+  if (L > 40) return feedback('⚠️ ขนาดเวกเตอร์ใหญ่เกินไป (สูงสุด 40 หน่วย)', 'warn');
+  let tEnd = 1, type = null;
+  for (const a of G.ast) { const t = circT(S.x, S.y, v.x, v.y, a.x, a.y, a.r * .95 + .12); if (t !== null && t < tEnd) { tEnd = t; type = 'ast'; } }
+  for (const w of G.walls) { const t = segT(S.x, S.y, S.x + v.x, S.y + v.y, w.x1, w.y1, w.x2, w.y2); if (t !== null && t < tEnd) { tEnd = t; type = 'wall'; } }
+  G.flight = { v, t: 0, tEnd, type, full: Math.max(700, Math.min(2400, L * 90)) };
+  G.tries++; G.state = 'flying'; G.trail = []; G.mark = null; G.path = null; G.hideRocket = false; G.rocket.a = Math.atan2(v.y, v.x);
+  feedback('🚀 จรวดกำลังเดินทาง...', 'info');
+}
+function finish() {
+  const f = G.flight, S = G.S, end = { x: S.x + f.v.x * f.tEnd, y: S.y + f.v.y * f.tEnd };
+  G.path = { x1: S.x, y1: S.y, x2: end.x, y2: end.y }; G.flight = null;
+  if (f.type) {
+    explode(end, ['#f97316', '#fbbf24', '#ef4444']); G.lives--; G.mark = end; G.hideRocket = true; shake();
+    feedback(`💥 <b>ชน${f.type === 'ast' ? 'อุกกาบาต' : 'กำแพงพลังงาน'}!</b> ที่ตำแหน่ง (${fmt(end.x, 1)}, ${fmt(end.y, 1)})<br>ทิศทางของเวกเตอร์ยังคลาดเคลื่อน ลองคำนวณ Δx และ Δy ใหม่อีกครั้ง`, 'bad');
+    return afterMiss();
+  }
+  const d = Math.hypot(end.x - G.T.x, end.y - G.T.y);
+  if (d <= G.tR) {
+    let pts = 100 + G.level * 20; const notes = [`พื้นฐาน +${pts}`];
+    if (G.tries === 1) { pts += 50; notes.push('ยิงครั้งแรกเข้าเป้า +50'); }
+    if (d < .15) { pts += 30; notes.push('แม่นยำสุดยอด +30'); }
+    G.score += pts; if (G.score > best) { best = G.score; try { localStorage.setItem('vectorBest', best); } catch (e) {} }
+    explode(G.T, ['#4ade80', '#22d3ee', '#a5f3fc', '#ffffff']); G.hideRocket = true;
+    let lifeMsg = ''; if (G.level % 3 === 0 && G.lives < 5) { G.lives++; lifeMsg = '<br>❤️ โบนัส! ได้รับพลังชีวิตเพิ่ม 1'; }
+    const praise = ['ยอดเยี่ยม!', 'สุดยอดนักบิน!', 'แม่นราวจับวาง!', 'เก่งมาก!'][ri(0, 3)];
+    feedback(`🎯 <b>เข้าเป้า! ${praise}</b> +${pts} คะแนน<br><span class="opacity-80">${notes.join(' • ')}</span>${lifeMsg}<br>⏳ กำลังเดินทางไปด่าน ${G.level + 1}...`, 'good');
+    G.state = 'wait'; hud();
+    G.timer = setTimeout(() => { G.level++; setupLevel(); feedback(`🛰️ <b>ด่าน ${G.level}</b> — ${levelInfo(G.level)}`, 'info'); }, 2200);
+    return;
+  }
+  G.lives--; G.mark = end; shake();
+  const hx = Math.abs(end.x - G.T.x) < .3 ? 'ใกล้เคียงแล้ว ✔' : (end.x < G.T.x ? 'น้อยเกินไป (ต้องไปทางขวามากขึ้น)' : 'มากเกินไป (ต้องไปทางซ้ายมากขึ้น)');
+  const hy = Math.abs(end.y - G.T.y) < .3 ? 'ใกล้เคียงแล้ว ✔' : (end.y < G.T.y ? 'น้อยเกินไป (ต้องขึ้นสูงกว่านี้)' : 'มากเกินไป (ต้องลงต่ำกว่านี้)');
+  feedback(`💨 <b>พลาดเป้า!</b> จรวดไปหยุดที่ (${fmt(end.x, 1)}, ${fmt(end.y, 1)}) ห่างจากเป้า ${fmt(d)} หน่วย<br>• แกน x: ${hx}<br>• แกน y: ${hy}`, 'bad');
+  afterMiss();
+}
+function afterMiss() {
+  hud(); G.state = 'wait';
+  G.timer = setTimeout(() => {
+    if (G.lives <= 0) return gameOver();
+    G.rocket.x = G.S.x; G.rocket.y = G.S.y; G.hideRocket = false; G.state = 'aim';
+  }, 1300);
+}
+function gameOver() {
+  G.state = 'over'; if (G.score > best) { best = G.score; try { localStorage.setItem('vectorBest', best); } catch (e) {} }
+  $('#ovScore').textContent = G.score; $('#ovLevel').textContent = G.level; $('#ovBest').textContent = best;
+  $('#overlay').classList.remove('hidden'); hud();
+  feedback('🛸 <b>ภารกิจล้มเหลว</b> — กด “เริ่มเล่นใหม่” เพื่อลองอีกครั้ง', 'bad');
+}
+function restart() {
+  clearTimeout(G.timer); G.level = 1; G.score = 0; G.lives = 3; G.parts = []; $('#overlay').classList.add('hidden');
+  setupLevel(); feedback('🚀 <b>เริ่มภารกิจใหม่!</b> ใส่ค่าเวกเตอร์แล้วกด “ปล่อยจรวด”', 'info');
+}
+function useHint() {
+  if (G.state !== 'aim') return;
+  if (G.hint) return feedback('💡 ใช้คำใบ้ในด่านนี้ไปแล้ว', 'warn');
+  G.hint = true; G.score = Math.max(0, G.score - 50); hud();
+  const dx = G.T.x - G.S.x, dy = G.T.y - G.S.y;
+  feedback(`💡 <b>คำใบ้ (−50 คะแนน)</b><br>เวกเตอร์ที่ต้องใช้ = เป้าหมาย − จุดเริ่ม<br>= (${G.T.x} − ${fp(G.S.x, 0)}, ${G.T.y} − ${fp(G.S.y, 0)}) = <b>(${dx}, ${dy})</b>${G.mode === 'polar' ? `<br>แปลงเป็นเชิงขั้ว: r = √(${fp(dx, 0)}² + ${fp(dy, 0)}²) และ θ = มุมของ (${dx}, ${dy}) วัดจากแกน +x (อย่าลืมปรับตามจตุภาค)` : ''}`, 'warn');
+}
+function drawRocket(x, y, a, flame) {
+  const c = gp.ctx, s = Math.max(10, Math.min(22, gp.s * .55));
+  c.save(); c.translate(gp.X(x), gp.Y(y)); c.rotate(-a);
+  if (flame) { c.fillStyle = `rgba(251,146,60,${.6 + Math.random() * .4})`; c.beginPath(); c.moveTo(-s * .55, -s * .2); c.lineTo(-s * (1.05 + Math.random() * .6), 0); c.lineTo(-s * .55, s * .2); c.fill(); }
+  c.fillStyle = '#ef4444';
+  c.beginPath(); c.moveTo(-s * .2, -s * .25); c.lineTo(-s * .65, -s * .55); c.lineTo(-s * .55, -s * .15); c.fill();
+  c.beginPath(); c.moveTo(-s * .2, s * .25); c.lineTo(-s * .65, s * .55); c.lineTo(-s * .55, s * .15); c.fill();
+  c.fillStyle = '#e2e8f0'; c.shadowColor = '#22d3ee'; c.shadowBlur = 12;
+  c.beginPath(); c.moveTo(s * .85, 0); c.quadraticCurveTo(s * .3, -s * .34, -s * .55, -s * .24); c.lineTo(-s * .55, s * .24); c.quadraticCurveTo(s * .3, s * .34, s * .85, 0); c.fill();
+  c.shadowBlur = 0; c.fillStyle = '#0ea5e9'; c.beginPath(); c.arc(s * .2, 0, s * .12, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+function gameLoop(ts) {
+  const dt = Math.min(50, ts - (G.last || ts)); G.last = ts; const c = gp.ctx;
+  gp.grid();
+  c.save(); c.fillStyle = '#fff';
+  for (const s of G.stars) { c.globalAlpha = .2 + .2 * Math.sin(ts / 700 + s.p); c.fillRect(gp.X(s.x), gp.Y(s.y), s.r, s.r); }
+  c.restore();
+  if (G.path) { c.save(); c.strokeStyle = 'rgba(248,113,113,.55)'; c.setLineDash([4, 6]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(gp.X(G.path.x1), gp.Y(G.path.y1)); c.lineTo(gp.X(G.path.x2), gp.Y(G.path.y2)); c.stroke(); c.restore(); }
+  for (const w of G.walls) {
+    c.save(); c.lineCap = 'round'; c.strokeStyle = '#f43f5e'; c.lineWidth = 6; c.shadowColor = '#f43f5e'; c.shadowBlur = 14 + 6 * Math.sin(ts / 200);
+    c.beginPath(); c.moveTo(gp.X(w.x1), gp.Y(w.y1)); c.lineTo(gp.X(w.x2), gp.Y(w.y2)); c.stroke();
+    c.shadowBlur = 0; c.strokeStyle = '#fecdd3'; c.lineWidth = 1.5; c.stroke(); c.restore();
+  }
+  for (const a of G.ast) {
+    a.rot += a.spin; const R = a.r * gp.s;
+    c.save(); c.translate(gp.X(a.x), gp.Y(a.y)); c.rotate(a.rot); c.beginPath();
+    a.pts.forEach((k, i) => { const t = i / a.pts.length * Math.PI * 2, r = R * k; i ? c.lineTo(Math.cos(t) * r, Math.sin(t) * r) : c.moveTo(Math.cos(t) * r, Math.sin(t) * r); });
+    c.closePath(); const g = c.createRadialGradient(-R * .3, -R * .3, 1, 0, 0, R); g.addColorStop(0, '#a8a29e'); g.addColorStop(1, '#44403c');
+    c.fillStyle = g; c.fill(); c.strokeStyle = '#78716c'; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = 'rgba(41,37,36,.7)'; c.beginPath(); c.arc(R * .25, -R * .2, R * .18, 0, Math.PI * 2); c.arc(-R * .3, R * .3, R * .12, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  const tx = gp.X(G.T.x), ty = gp.Y(G.T.y), tr = G.tR * gp.s, pulse = 1 + .15 * Math.sin(ts / 250);
+  c.save(); c.strokeStyle = CG; c.shadowColor = CG; c.shadowBlur = 15; c.lineWidth = 2;
+  c.beginPath(); c.arc(tx, ty, tr, 0, Math.PI * 2); c.stroke();
+  c.globalAlpha = .45; c.beginPath(); c.arc(tx, ty, tr * 1.8 * pulse, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+  c.beginPath(); c.moveTo(tx - tr * 1.4, ty); c.lineTo(tx + tr * 1.4, ty); c.moveTo(tx, ty - tr * 1.4); c.lineTo(tx, ty + tr * 1.4); c.lineWidth = 1; c.stroke();
+  c.fillStyle = CG; c.beginPath(); c.arc(tx, ty, 3, 0, Math.PI * 2); c.fill(); c.restore();
+  gp.text(`🎯 T(${G.T.x}, ${G.T.y})`, G.T.x, G.T.y, CG, { align: 'center', dy: -tr * 1.9 - 4 });
+  if (G.level >= 3) {
+    c.save(); c.strokeStyle = CA; c.setLineDash([3, 4]); c.lineWidth = 1.5; c.beginPath(); c.arc(gp.X(G.S.x), gp.Y(G.S.y), Math.max(14, gp.s * .7), 0, Math.PI * 2); c.stroke(); c.restore();
+    gp.text(`S(${G.S.x}, ${G.S.y})`, G.S.x, G.S.y, CA, { align: 'center', base: 'top', dy: Math.max(16, gp.s * .75) });
+  }
+  if (G.mark) { const x = gp.X(G.mark.x), y = gp.Y(G.mark.y); c.save(); c.strokeStyle = '#f87171'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 7, y - 7); c.lineTo(x + 7, y + 7); c.moveTo(x + 7, y - 7); c.lineTo(x - 7, y + 7); c.stroke(); c.restore(); }
+  if (G.state === 'aim') {
+    const v = aimVec(), L = Math.hypot(v.x, v.y);
+    if (L > .01) {
+      G.rocket.a = Math.atan2(v.y, v.x);
+      if (G.level === 1) gp.arrow(G.S.x, G.S.y, G.S.x + v.x, G.S.y + v.y, 'rgba(34,211,238,.6)', { w: 2, dash: [6, 6], glow: 0 });
+      else { const k = Math.min(1.8, L) / L; gp.arrow(G.S.x, G.S.y, G.S.x + v.x * k, G.S.y + v.y * k, 'rgba(34,211,238,.65)', { w: 2, glow: 0 }); }
+    }
+  }
+  if (G.state === 'flying' && G.flight) {
+    const f = G.flight; f.t = Math.min(f.tEnd, f.t + dt / f.full);
+    G.rocket.x = G.S.x + f.v.x * f.t; G.rocket.y = G.S.y + f.v.y * f.t;
+    G.trail.push({ x: G.rocket.x, y: G.rocket.y, life: 600 });
+    if (f.t >= f.tEnd) finish();
+  }
+  G.trail.forEach(p => p.life -= dt); G.trail = G.trail.filter(p => p.life > 0);
+  c.save(); for (const p of G.trail) { c.globalAlpha = p.life / 600 * .8; c.fillStyle = '#fb923c'; c.beginPath(); c.arc(gp.X(p.x), gp.Y(p.y), 2.5 * p.life / 600 + .5, 0, Math.PI * 2); c.fill(); } c.restore();
+  if (!G.hideRocket && G.state !== 'over') drawRocket(G.rocket.x, G.rocket.y, G.rocket.a, G.state === 'flying');
+  G.parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }); G.parts = G.parts.filter(p => p.life > 0);
+  c.save(); for (const p of G.parts) { c.globalAlpha = Math.max(0, p.life / p.max); c.fillStyle = p.col; c.shadowColor = p.col; c.shadowBlur = 8; c.beginPath(); c.arc(gp.X(p.x), gp.Y(p.y), p.r, 0, Math.PI * 2); c.fill(); } c.restore();
+  requestAnimationFrame(gameLoop);
+}
+$('.gmode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+['#gvx', '#gvy', '#gmag', '#gang'].forEach(s => {
+  $(s).addEventListener('input', convUpdate);
+  $(s).addEventListener('keydown', e => { if (e.key === 'Enter') launch(); });
+});
+$('#launchBtn').addEventListener('click', launch);
+$('#hintBtn').addEventListener('click', useHint);
+$('#restartBtn').addEventListener('click', restart);
+$('#ovRestart').addEventListener('click', restart);
+
+/* ================= E-BOOK ================= */
+const eFrame = $('#ebookFrame'), eWrap = $('#ebookWrap'), ePh = $('#ebookPlaceholder');
+const eSrc = (eFrame.getAttribute('src') || '').trim();
+if (eSrc) ePh.classList.add('hidden'); else eFrame.classList.add('hidden');
+function isFS() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || eWrap.classList.contains('pseudo-fs'); }
+function setPseudo(on) { eWrap.classList.toggle('pseudo-fs', on); document.body.style.overflow = on ? 'hidden' : ''; updFsBtn(); }
+function updFsBtn() { $('#fsBtn').innerHTML = isFS() ? '✕ ออกจากโหมดเต็มจอ' : '⛶ เปิดอ่านแบบเต็มจอ'; $('#fsInner').textContent = isFS() ? '✕' : '⛶'; }
+function toggleFS() {
+  const d = document;
+  if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+  if (eWrap.classList.contains('pseudo-fs')) return setPseudo(false);
+  const req = eWrap.requestFullscreen || eWrap.webkitRequestFullscreen;
+  if (req) { const p = req.call(eWrap); if (p && p.catch) p.catch(() => setPseudo(true)); } else setPseudo(true);
+}
+$('#fsBtn').addEventListener('click', toggleFS);
+$('#fsInner').addEventListener('click', toggleFS);
+document.addEventListener('fullscreenchange', updFsBtn);
+document.addEventListener('webkitfullscreenchange', updFsBtn);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && eWrap.classList.contains('pseudo-fs')) setPseudo(false); });
+$('#newTabBtn').addEventListener('click', () => {
+  if (eSrc) window.open(eSrc, '_blank', 'noopener');
+  else { const m = $('#ebookMsg'); m.textContent = '⚠️ ยังไม่ได้ใส่ลิงก์ E-book — กรุณาใส่ค่า src ใน iframe (id="ebookFrame") ก่อน'; m.className = 'text-center text-xs text-amber-300 mt-4'; }
+});
+$('.eratio').forEach(b => b.addEventListener('click', () => {
+  $('.eratio').forEach(x => x.classList.toggle('active', x === b));
+  const a4 = b.dataset.r !== '16/9';
+  eWrap.style.aspectRatio = b.dataset.r; eWrap.classList.toggle('is-a4', a4);
+  $('#ebookOuter').style.maxWidth = a4 ? '720px' : '';
+}));
+
+/* ================= INIT & RESIZE ================= */
+let rT;
+window.addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { [hp, vp, gp, p2, p4].forEach(p => p.resize()); vizDraw(); uvDraw(); smDraw(); }, 120);
+});
+setMode('comp'); setupLevel();
+feedback('👋 <b>ยินดีต้อนรับนักบินอวกาศ!</b> ใส่ค่าเวกเตอร์เพื่อพาจรวดไปยังเป้าหมาย แล้วกด “ปล่อยจรวด”', 'info');
+vizDraw(); uvDraw(); smDraw();
+requestAnimationFrame(heroLoop); requestAnimationFrame(gameLoop);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { vizDraw(); uvDraw(); smDraw(); });
+</script>
+</body>
+</html>
